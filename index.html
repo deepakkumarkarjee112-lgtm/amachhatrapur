@@ -124,13 +124,23 @@ button{
 }
 .ad img{
  width:100%;
- height:135px;
+ height:100px;
  object-fit:cover;
 }
 .ad .info{padding:10px}
 .ad h3{font-size:17px;color:#07528d}
 .ad p{font-size:14px;overflow-wrap:anywhere}
 .ad strong{color:#078443}
+.msg-btn{
+width:100%;
+background:#07528f;
+color:white;
+border:none;
+padding:10px;
+font-size:16px;
+border-radius:8px;
+margin-top:8px;
+}
 footer{
  background:#082b62;
  color:white;
@@ -280,13 +290,21 @@ function showAd(ad){
  const name=document.createElement("p");
  name.textContent="ନାମ: "+ad.name;
 
- const phone=document.createElement("p");
- phone.textContent="ମୋବାଇଲ୍: "+ad.phone;
+const msgBtn=document.createElement("button");
+msgBtn.textContent="💬 Message Bhejo";
+msgBtn.className="msg-btn";
+msgBtn.onclick=function(){
+var n=prompt("Tumhara Naam?");
+var m=prompt("Kya bolna hai?");
+var txt="Namaskar! Mu "+n+". Mu site ru msg karuchi. "+m;
+window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
+};
+
 
  const desc=document.createElement("p");
  desc.textContent=ad.description;
 
- info.append(title,action,price,place,name,phone,desc);
+ info.append(title,action,price,place,name,msgBtn,desc);
  div.append(img,info);
  listings.prepend(div);
 }
@@ -313,11 +331,12 @@ adForm.addEventListener("submit",function(e){
  price:document.getElementById("price").value,
  place:document.getElementById("place").value,
  description:document.getElementById("description").value,
- image:reader.result
+ image:reader.result,createdAt: Date.now()
  };
 
  try{
- const saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ let saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ saved = saved.filter(a => !a.createdAt || (Date.now() - a.createdAt) < 15*24*60*60*1000);
  saved.push(ad);
  localStorage.setItem("amaAds",JSON.stringify(saved));
  showAd(ad);
