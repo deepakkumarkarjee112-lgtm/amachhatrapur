@@ -1,66 +1,143 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="or">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ama Chatrapur - Plot, Ghar, Gadi | Chatrapur</title>
+<title>Amachhatrapur - Ghar Bhada | Jami</title>
 <style>
-body{font-family:Arial;margin:0;background:#fff8e1;text-align:center}
-.header{background:#ff6b00;color:white;padding:25px 10px}
-.header h1{margin:0;font-size:32px}
-.header p{margin:5px}
-.box{background:white;margin:15px;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ccc}
-.box h2{color:#e65100}
-.btn{display:block;background:#25D366;color:white;padding:15px;margin:10px;border-radius:10px;text-decoration:none;font-size:18px;font-weight:bold}
-.btn2{background:#ff6b00}
-.price{font-size:18px;color:#333}
-.footer{background:#333;color:white;padding:15px;font-size:14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2}
+header{background:#0b6e4f;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px}
+header p{font-size:13px;opacity:.9}
+h2{padding:12px 12px 5px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
+.card img{width:100%;height:130px;object-fit:cover;cursor:pointer;pointer-events:auto !important}
+.card div{padding:10px}
+.card b{font-size:15px}
+.card p{font-size:12px;color:#666;margin:4px 0}
+.btn{display:block;text-align:center;padding:9px;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold;margin-top:8px;font-size:14px}
+.form-btn{background:#0b6e4f}
+.note{background:#fff3cd;padding:12px;margin:12px;border-radius:10px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px}
+.box input,.box textarea,.box select{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:8px}
+.box button{width:100%;padding:12px;border:0;border-radius:8px;background:#0b6e4f;color:#fff;font-weight:bold;font-size:16px}
+.close{float:right;font-size:22px;cursor:pointer}
+.box{max-height:92vh;overflow-y:auto}
+.photo-label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;margin:7px 0;border:2px dashed #0b6e4f;border-radius:8px;color:#0b6e4f;font-weight:bold;font-size:14px;cursor:pointer;background:#f3faf7}
+.photo-label input{display:none}
+.photo-preview{display:none;position:relative;margin:4px 0 8px}
+.photo-preview img{width:100%;max-height:180px;object-fit:cover;border-radius:8px}
+.photo-preview span{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;cursor:pointer;font-size:16px}
+.photo-info{font-size:11px;color:#888;margin-bottom:6px}
 </style>
 </head>
 <body>
-
-<div class="header">
-<h1>🙏 Ama Chatrapur 🙏</h1>
-<p>Chatrapur, Ganjam, Odisha ka No.1 Bazaar</p>
-<p>Plot | Ghar | Bike | Car | Max</p>
+<header>
+<h1>🏠 AMACHHATRAPUR</h1>
+<p>Ghar Bhada • Jami • Kina Bika</p>
+</header>
+<div class="note">ℹ️ <b>Admin Approve:</b> Tume form bharile Admin ku Email jiba. Admin approve kale hi post site re dekhajiba. Tuma number kouthi dekhajibani.</div>
+<h2>🏠 Ghar Bhada / Jami</h2>
+<div class="grid">
+  <div class="card" onclick="openForm('Ghar Bhada')">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" onclick="openForm('Ghar Bhada')">
+    <div><b>Ghar Bhada</b><p>Chhatrapur re ghar bhada</p><span class="btn form-btn">📝 Form Bhara</span></div>
+  </div>
+  <div class="card" onclick="openForm('Jami Bika')">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" onclick="openForm('Jami Bika')">
+    <div><b>Jami Bika</b><p>Plot / Jami bika achi</p><span class="btn form-btn">📝 Form Bhara</span></div>
+  </div>
+  <div class="card" onclick="openForm('Ghar Kina Bika')">
+    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600" onclick="openForm('Ghar Kina Bika')">
+    <div><b>Ghar Kina Bika</b><p>Ghar kiniba / bikiba</p><span class="btn form-btn">📝 Form Bhara</span></div>
+  </div>
+  <div class="card" onclick="openForm('Puruna Gadi Kina Bika')">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" onclick="openForm('Puruna Gadi Kina Bika')">
+    <div><b>Puruna Gadi Kina Bika</b><p>Second hand gadi</p><span class="btn form-btn">📝 Form Bhara</span></div>
+  </div>
 </div>
-
-<div class="box">
-<h2>🏡 Plot Kineba / Bikiba</h2>
-<p class="price">Chatrapur Town Plot - ₹5 Lakh ru Shuru<br>
-Station Road Plot - ₹8 Lakh ru Shuru<br>
-Ganjam Road Plot - ₹4 Lakh ru Shuru</p>
-<a class="btn btn2" href="https://wa.me/91XXXXXXXXXX?text=Mu%20Plot%20dekhhiba%20chahunchi">Plot Dekhiba Paain Click Karantu</a>
+<div class="modal" id="formModal">
+  <div class="box">
+    <span class="close" onclick="closeAll()">×</span>
+    <h3 id="formTitle">Form Bhara</h3>
+    <p style="font-size:12px;color:#666">E tathya Admin Email ku jiba. Approve heba pare post heba.</p>
+    <form action="https://formsubmit.co/deepakkumarkarjee112@gmail.com" method="POST" enctype="multipart/form-data" id="postForm">
+      <input type="hidden" name="_subject" value="Amachhatrapur - Nua Post Asichi!">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="Naam" placeholder="Tuma Naam *" required>
+      <input type="tel" name="Mobile" placeholder="Mobile Number *" required>
+      <select name="Category" id="fCat"><option>Ghar Bhada</option><option>Jami Bika</option><option>Ghar Kina Bika</option><option>Puruna Gadi Kina Bika</option></select>
+      <textarea name="Bibarani" rows="3" placeholder="Bibarani lekha - jaka, dam, subidha..."></textarea>
+      <label class="photo-label" id="photoLabel">📷 <span id="photoText">Photo Upload Kara</span>
+        <input type="file" name="attachment" id="photoInput" accept="image/*">
+      </label>
+      <div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Photo preview"><span onclick="clearPhoto()" title="Photo hatao">×</span></div>
+      <p class="photo-info">Gotie photo (JPG/PNG). Photo Admin Email re attachment hisab re jiba.</p>
+      <button type="submit">✅ Submit - Admin ku Pataha</button>
+    </form>
+  </div>
 </div>
-
-<div class="box">
-<h2>🏠 Ghara Bhada</h2>
-<p class="price">1 BHK Ghara - ₹3,000 / Mahina<br>
-2 BHK Ghara - ₹5,000 / Mahina<br>
-Dukan Bhada - ₹4,000 / Mahina</p>
-<a class="btn btn2" href="https://wa.me/91XXXXXXXXXX?text=Mu%20Ghara%20Bhada%20neba%20chahunchi">Ghara Bhada Paain Click Karantu</a>
-</div>
-
-<div class="box">
-<h2>🏍️ Bike / Car / Max Bhada</h2>
-<p class="price">Bike - ₹300 / Dina<br>
-Scooty - ₹250 / Dina<br>
-Car - ₹1,000 / Dina<br>
-Max Pickup - ₹1,500 / Dina</p>
-<a class="btn btn2" href="https://wa.me/91XXXXXXXXXX?text=Mu%20Gadi%20Bhada%20neba%20chahunchi">Gadi Book Kariba Paain Click Karantu</a>
-</div>
-
-<div class="box">
-<h2>📞 Jogajog Karantu</h2>
-<p><b>Naam:</b> Deepak Kumar Karjee<br>
-<b>Jagah:</b> Chatrapur, Ganjam, Odisha<br>
-<b>Kaam:</b> Plot, Ghara, Gadi - Sabu Kichhi</p>
-<a class="btn" href="https://wa.me/91XXXXXXXXXX">WhatsApp Re Message Karantu</a>
-</div>
-
-<div class="footer">
-Ama Chatrapur © 2026 | Direct Malik Se Baat Karantu, No Dalal
-</div>
-
+<script>
+function openForm(cat){document.getElementById('formTitle').innerText=cat+' - Form';document.getElementById('fCat').value=cat;document.getElementById('formModal').classList.add('open')}
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+var MAX_BYTES=5*1024*1024, MAX_SIDE=1600;
+var photoInput=document.getElementById('photoInput');
+function showPreview(file){
+  var img=document.getElementById('photoImg');
+  if(img.src)URL.revokeObjectURL(img.src);
+  img.src=URL.createObjectURL(file);
+  document.getElementById('photoPreview').style.display='block';
+  document.getElementById('photoText').innerText='Photo Badala ('+Math.round(file.size/1024)+' KB)';
+}
+function clearPhoto(){
+  photoInput.value='';
+  document.getElementById('photoPreview').style.display='none';
+  document.getElementById('photoText').innerText='Photo Upload Kara';
+}
+function compressImage(file){
+  return new Promise(function(resolve){
+    var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){
+      var scale=Math.min(1,MAX_SIDE/Math.max(im.width,im.height));
+      var c=document.createElement('canvas');
+      c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){
+        if(!b||b.size>=file.size)return resolve(file);
+        var name=file.name.replace(/\.[^.]+$/,'')+'.jpg';
+        resolve(new File([b],name,{type:'image/jpeg'}));
+      },'image/jpeg',0.82);
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);resolve(file)};
+    im.src=url;
+  });
+}
+photoInput.addEventListener('change',function(){
+  var file=photoInput.files[0];
+  if(!file)return clearPhoto();
+  if(!file.type.startsWith('image/')){alert('Kebala photo (image) upload kara.');return clearPhoto();}
+  var done=function(f){
+    if(f.size>MAX_BYTES){alert('Photo bahut bada (5 MB ru adhika). Chhota photo diya.');return clearPhoto();}
+    showPreview(f);
+  };
+  if(file.size<=700*1024)return done(file);
+  compressImage(file).then(function(f){
+    if(f!==file){
+      try{var dt=new DataTransfer();dt.items.add(f);photoInput.files=dt.files;}catch(e){f=file;}
+    }
+    done(f);
+  });
+});
+document.getElementById('postForm').addEventListener('submit',function(){
+  var b=this.querySelector('button[type=submit]');
+  b.disabled=true;b.innerText='⏳ Pathauchhi...';
+});
+</script>
 </body>
 </html>
