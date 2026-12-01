@@ -1,143 +1,712 @@
+
 <!DOCTYPE html>
 <html lang="or">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amachhatrapur - Ghar Bhada | Jami</title>
+<title>AMA CHHATRAPUR</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f2f2f2}
-header{background:#0b6e4f;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:22px}
-header p{font-size:13px;opacity:.9}
-h2{padding:12px 12px 5px;font-size:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
-.card img{width:100%;height:130px;object-fit:cover;cursor:pointer;pointer-events:auto !important}
-.card div{padding:10px}
-.card b{font-size:15px}
-.card p{font-size:12px;color:#666;margin:4px 0}
-.btn{display:block;text-align:center;padding:9px;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold;margin-top:8px;font-size:14px}
-.form-btn{background:#0b6e4f}
-.note{background:#fff3cd;padding:12px;margin:12px;border-radius:10px;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.box{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px}
-.box input,.box textarea,.box select{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:8px}
-.box button{width:100%;padding:12px;border:0;border-radius:8px;background:#0b6e4f;color:#fff;font-weight:bold;font-size:16px}
-.close{float:right;font-size:22px;cursor:pointer}
-.box{max-height:92vh;overflow-y:auto}
-.photo-label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;margin:7px 0;border:2px dashed #0b6e4f;border-radius:8px;color:#0b6e4f;font-weight:bold;font-size:14px;cursor:pointer;background:#f3faf7}
-.photo-label input{display:none}
-.photo-preview{display:none;position:relative;margin:4px 0 8px}
-.photo-preview img{width:100%;max-height:180px;object-fit:cover;border-radius:8px}
-.photo-preview span{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;cursor:pointer;font-size:16px}
-.photo-info{font-size:11px;color:#888;margin-bottom:6px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f9;
+ color:#222;
+}
+header{
+ background:linear-gradient(135deg,#082b62,#087cba,#05a88a);
+ color:white;
+ text-align:center;
+ padding:35px 12px;
+}
+header h1{
+ font-size:42px;
+ margin:5px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+header h2{
+ font-size:23px;
+ margin:12px 0;
+ color:#ffeb3b;
+}
+header p{font-size:17px;line-height:1.8}
+.free{
+ display:inline-block;
+ background:#ffdf00;
+ color:#b50000;
+ font-size:24px;
+ font-weight:bold;
+ padding:10px 25px;
+ border-radius:30px;
+}
+.notice{
+ background:#fff;
+ margin:15px;
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ font-weight:bold;
+ color:#075c36;
+}
+h2.section{
+ text-align:center;
+ color:#073b77;
+ margin-top:25px;
+}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ padding:12px;
+}
+.card{
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #0002;
+ text-align:center;
+ cursor:pointer;
+ border:2px solid transparent;
+}
+.card:hover{border-color:#087cba}
+.card .photo{
+ height:135px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:75px;
+ background:#e4efff;
+}
+.card h3{color:#064c8a;margin:12px 5px 5px}
+.card p{font-size:13px;color:#666;margin:5px 5px 13px}
+button{
+ background:#087cba;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+}
+.form-area{
+ display:none;
+ background:white;
+ padding:20px;
+ margin:15px;
+ border-radius:15px;
+ box-shadow:0 3px 15px #0002;
+}
+.form-area input,.form-area select,
+.form-area textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+}
+.form-area label{font-weight:bold;color:#16446d}
+.form-area h2{text-align:center;color:#087cba}
+#addBtn{width:100%;background:#07934c;font-weight:bold}
+.listings{
+ padding:12px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.ad{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 2px 9px #0002;
+}
+.ad img{
+ width:100%;
+ height:135px;
+ object-fit:cover;
+}
+.ad .info{padding:10px}
+.ad h3{font-size:17px;color:#07528d}
+.ad p{font-size:14px;overflow-wrap:anywhere}
+.ad strong{color:#078443}
+footer{
+ background:#082b62;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:25px;
+}
+@media(min-width:650px){
+ .categories,.listings{grid-template-columns:repeat(4,1fr)}
+ header h1{font-size:60px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🏠 AMACHHATRAPUR</h1>
-<p>Ghar Bhada • Jami • Kina Bika</p>
+ <h1>AMA CHHATRAPUR</h1>
+ <h2>ଆମ ସହର, ଆମ ବଜାର</h2>
+ <div class="free">100% ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା</div>
+ <p>
+ ଘର ଭଡ଼ା ଦିଅନ୍ତୁ ଓ ନିଅନ୍ତୁ।<br>
+ ପ୍ଲଟ୍ କିଣନ୍ତୁ ଓ ବିକ୍ରି କରନ୍ତୁ।<br>
+ ପୁରୁଣା କାର୍ ଓ ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ।<br>
+ ସିଧା ମାଲିକଙ୍କ ସହିତ କଥା ହୁଅନ୍ତୁ।
+ </p>
 </header>
-<div class="note">ℹ️ <b>Admin Approve:</b> Tume form bharile Admin ku Email jiba. Admin approve kale hi post site re dekhajiba. Tuma number kouthi dekhajibani.</div>
-<h2>🏠 Ghar Bhada / Jami</h2>
-<div class="grid">
-  <div class="card" onclick="openForm('Ghar Bhada')">
-    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" onclick="openForm('Ghar Bhada')">
-    <div><b>Ghar Bhada</b><p>Chhatrapur re ghar bhada</p><span class="btn form-btn">📝 Form Bhara</span></div>
-  </div>
-  <div class="card" onclick="openForm('Jami Bika')">
-    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" onclick="openForm('Jami Bika')">
-    <div><b>Jami Bika</b><p>Plot / Jami bika achi</p><span class="btn form-btn">📝 Form Bhara</span></div>
-  </div>
-  <div class="card" onclick="openForm('Ghar Kina Bika')">
-    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600" onclick="openForm('Ghar Kina Bika')">
-    <div><b>Ghar Kina Bika</b><p>Ghar kiniba / bikiba</p><span class="btn form-btn">📝 Form Bhara</span></div>
-  </div>
-  <div class="card" onclick="openForm('Puruna Gadi Kina Bika')">
-    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" onclick="openForm('Puruna Gadi Kina Bika')">
-    <div><b>Puruna Gadi Kina Bika</b><p>Second hand gadi</p><span class="btn form-btn">📝 Form Bhara</span></div>
-  </div>
+
+<div class="notice">
+ 📢 ଆପଣଙ୍କ ବିଜ୍ଞାପନ ଏଠାରେ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣାରେ ଦିଅନ୍ତୁ।
+ କୌଣସି ଦଲାଲ ନାହିଁ।
 </div>
-<div class="modal" id="formModal">
-  <div class="box">
-    <span class="close" onclick="closeAll()">×</span>
-    <h3 id="formTitle">Form Bhara</h3>
-    <p style="font-size:12px;color:#666">E tathya Admin Email ku jiba. Approve heba pare post heba.</p>
-    <form action="https://formsubmit.co/deepakkumarkarjee112@gmail.com" method="POST" enctype="multipart/form-data" id="postForm">
-      <input type="hidden" name="_subject" value="Amachhatrapur - Nua Post Asichi!">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="Naam" placeholder="Tuma Naam *" required>
-      <input type="tel" name="Mobile" placeholder="Mobile Number *" required>
-      <select name="Category" id="fCat"><option>Ghar Bhada</option><option>Jami Bika</option><option>Ghar Kina Bika</option><option>Puruna Gadi Kina Bika</option></select>
-      <textarea name="Bibarani" rows="3" placeholder="Bibarani lekha - jaka, dam, subidha..."></textarea>
-      <label class="photo-label" id="photoLabel">📷 <span id="photoText">Photo Upload Kara</span>
-        <input type="file" name="attachment" id="photoInput" accept="image/*">
-      </label>
-      <div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Photo preview"><span onclick="clearPhoto()" title="Photo hatao">×</span></div>
-      <p class="photo-info">Gotie photo (JPG/PNG). Photo Admin Email re attachment hisab re jiba.</p>
-      <button type="submit">✅ Submit - Admin ku Pataha</button>
-    </form>
-  </div>
+
+<h2 class="section">ଆପଣ କେଉଁ ବିଜ୍ଞାପନ ଦେବାକୁ ଚାହୁଁଛନ୍ତି?</h2>
+
+<div class="categories">
+
+<div class="card" onclick="openForm('ଘର ଭଡ଼ା')">
+ <div class="photo">🏠</div>
+ <h3>ଘର ଭଡ଼ା</h3>
+ <p>ଘର ଦିଅନ୍ତୁ / ନିଅନ୍ତୁ</p>
 </div>
+
+<div class="card" onclick="openForm('ପ୍ଲଟ୍')">
+ <div class="photo">🏡</div>
+ <h3>ଜମି ଓ ପ୍ଲଟ୍</h3>
+ <p>କିଣନ୍ତୁ / ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+<div class="card" onclick="openForm('ପୁରୁଣା କାର୍')">
+ <div class="photo">🚗</div>
+ <h3>ପୁରୁଣା କାର୍</h3>
+ <p>କାର୍ ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+<div class="card" onclick="openForm('ପୁରୁଣା ବାଇକ୍')">
+ <div class="photo">🏍️</div>
+ <h3>ପୁରୁଣା ବାଇକ୍</h3>
+ <p>ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+</div>
+
+<div class="form-area" id="formArea">
+ <h2>ବିଜ୍ଞାପନ ଫର୍ମ</h2>
+
+ <form id="adForm">
+ <label>ବିଜ୍ଞାପନ ପ୍ରକାର</label>
+ <input id="category" readonly>
+
+ <label>ଆପଣ କ'ଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</label>
+ <select id="action" required>
+ <option value="">ଚୟନ କରନ୍ତୁ</option>
+ <option>ବିକ୍ରି / ଭଡ଼ା ଦେବା</option>
+ <option>କିଣିବା / ଭଡ଼ା ନେବା</option>
+ </select>
+
+ <label>ଆପଣଙ୍କ ନାମ</label>
+ <input type="text" id="name" placeholder="ନାମ ଲେଖନ୍ତୁ" required>
+
+ <label>ମୋବାଇଲ୍ ନମ୍ବର</label>
+ <input type="tel" id="phone" placeholder="ମୋବାଇଲ୍ ନମ୍ବର" pattern="[0-9]{10}" required>
+
+ <label>ଦାମ / ମାସିକ ଭଡ଼ା</label>
+ <input type="text" id="price" placeholder="ଉଦାହରଣ: 5000">
+
+ <label>ସ୍ଥାନ / ଠିକଣା</label>
+ <input type="text" id="place" placeholder="ଛତ୍ରପୁର, ଗଞ୍ଜାମ" required>
+
+ <label>ବିଜ୍ଞାପନ ବିଷୟରେ ବିବରଣୀ</label>
+ <textarea id="description" rows="4" placeholder="ଅଧିକ ବିବରଣୀ ଲେଖନ୍ତୁ"></textarea>
+
+ <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ</label>
+ <input type="file" id="photo" accept="image/*" required>
+
+ <button type="submit" id="addBtn">
+ + ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ
+ </button>
+ </form>
+</div>
+
+<h2 class="section">🌟 ନୂଆ ବିଜ୍ଞାପନ</h2>
+<div class="listings" id="listings">
+</div>
+
+<footer>
+ <h2>AMA CHATRAPUR</h2>
+ <p>ଆମ ସହର, ଆମ ବଜାର</p>
+ <p>ସମସ୍ତ ବିଜ୍ଞାପନ 100% ମାଗଣା</p>
+ <p>ସିଧା ମାଲିକଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।</p>
+</footer>
+
 <script>
-function openForm(cat){document.getElementById('formTitle').innerText=cat+' - Form';document.getElementById('fCat').value=cat;document.getElementById('formModal').classList.add('open')}
-function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
-var MAX_BYTES=5*1024*1024, MAX_SIDE=1600;
-var photoInput=document.getElementById('photoInput');
-function showPreview(file){
-  var img=document.getElementById('photoImg');
-  if(img.src)URL.revokeObjectURL(img.src);
-  img.src=URL.createObjectURL(file);
-  document.getElementById('photoPreview').style.display='block';
-  document.getElementById('photoText').innerText='Photo Badala ('+Math.round(file.size/1024)+' KB)';
+const formArea=document.getElementById("formArea");
+const adForm=document.getElementById("adForm");
+const listings=document.getElementById("listings");
+
+function openForm(type){
+ formArea.style.display="block";
+ document.getElementById("category").value=type;
+ formArea.scrollIntoView({behavior:"smooth"});
 }
-function clearPhoto(){
-  photoInput.value='';
-  document.getElementById('photoPreview').style.display='none';
-  document.getElementById('photoText').innerText='Photo Upload Kara';
+
+function showAd(ad){
+ const div=document.createElement("div");
+ div.className="ad";
+
+ const img=document.createElement("img");
+ img.src=ad.image;
+ img.alt="ବିଜ୍ଞାପନ ଫଟୋ";
+
+ const info=document.createElement("div");
+ info.className="info";
+
+ const title=document.createElement("h3");
+ title.textContent=ad.category;
+
+ const action=document.createElement("p");
+ action.textContent=ad.action;
+
+ const price=document.createElement("p");
+ price.textContent="ଦାମ: "+(ad.price||"ଯୋଗାଯୋଗ କରନ୍ତୁ");
+
+ const place=document.createElement("p");
+ place.textContent="ସ୍ଥାନ: "+ad.place;
+
+ const name=document.createElement("p");
+ name.textContent="ନାମ: "+ad.name;
+
+ const phone=document.createElement("p");
+ phone.textContent="ମୋବାଇଲ୍: "+ad.phone;
+
+ const desc=document.createElement("p");
+ desc.textContent=ad.description;
+
+ info.append(title,action,price,place,name,phone,desc);
+ div.append(img,info);
+ listings.prepend(div);
 }
-function compressImage(file){
-  return new Promise(function(resolve){
-    var url=URL.createObjectURL(file), im=new Image();
-    im.onload=function(){
-      var scale=Math.min(1,MAX_SIDE/Math.max(im.width,im.height));
-      var c=document.createElement('canvas');
-      c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
-      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);
-      c.toBlob(function(b){
-        if(!b||b.size>=file.size)return resolve(file);
-        var name=file.name.replace(/\.[^.]+$/,'')+'.jpg';
-        resolve(new File([b],name,{type:'image/jpeg'}));
-      },'image/jpeg',0.82);
-    };
-    im.onerror=function(){URL.revokeObjectURL(url);resolve(file)};
-    im.src=url;
-  });
+
+adForm.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const file=document.getElementById("photo").files[0];
+ if(!file)return;
+
+ if(file.size>2*1024*1024){
+ alert("ଦୟାକରି 2MB ଠାରୁ ଛୋଟ ଫଟୋ ବାଛନ୍ତୁ");
+ return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+ const ad={
+ category:document.getElementById("category").value,
+ action:document.getElementById("action").value,
+ name:document.getElementById("name").value,
+ phone:document.getElementById("phone").value,
+ price:document.getElementById("price").value,
+ place:document.getElementById("place").value,
+ description:document.getElementById("description").value,
+ image:reader.result
+ };
+
+ try{
+ const saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ saved.push(ad);
+ localStorage.setItem("amaAds",JSON.stringify(saved));
+ showAd(ad);
+ alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା!");
+ adForm.reset();
+ formArea.style.display="none";
+ }catch(err){
+ alert("ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ 
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMA CHHATRAPUR</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f9;
+ color:#222;
 }
-photoInput.addEventListener('change',function(){
-  var file=photoInput.files[0];
-  if(!file)return clearPhoto();
-  if(!file.type.startsWith('image/')){alert('Kebala photo (image) upload kara.');return clearPhoto();}
-  var done=function(f){
-    if(f.size>MAX_BYTES){alert('Photo bahut bada (5 MB ru adhika). Chhota photo diya.');return clearPhoto();}
-    showPreview(f);
-  };
-  if(file.size<=700*1024)return done(file);
-  compressImage(file).then(function(f){
-    if(f!==file){
-      try{var dt=new DataTransfer();dt.items.add(f);photoInput.files=dt.files;}catch(e){f=file;}
-    }
-    done(f);
-  });
+header{
+ background:linear-gradient(135deg,#082b62,#087cba,#05a88a);
+ color:white;
+ text-align:center;
+ padding:35px 12px;
+}
+header h1{
+ font-size:42px;
+ margin:5px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+header h2{
+ font-size:23px;
+ margin:12px 0;
+ color:#ffeb3b;
+}
+header p{font-size:17px;line-height:1.8}
+.free{
+ display:inline-block;
+ background:#ffdf00;
+ color:#b50000;
+ font-size:24px;
+ font-weight:bold;
+ padding:10px 25px;
+ border-radius:30px;
+}
+.notice{
+ background:#fff;
+ margin:15px;
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ font-weight:bold;
+ color:#075c36;
+}
+h2.section{
+ text-align:center;
+ color:#073b77;
+ margin-top:25px;
+}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ padding:12px;
+}
+.card{
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #0002;
+ text-align:center;
+ cursor:pointer;
+ border:2px solid transparent;
+}
+.card:hover{border-color:#087cba}
+.card .photo{
+ height:135px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:75px;
+ background:#e4efff;
+}
+.card h3{color:#064c8a;margin:12px 5px 5px}
+.card p{font-size:13px;color:#666;margin:5px 5px 13px}
+button{
+ background:#087cba;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+}
+.form-area{
+ display:none;
+ background:white;
+ padding:20px;
+ margin:15px;
+ border-radius:15px;
+ box-shadow:0 3px 15px #0002;
+}
+.form-area input,.form-area select,
+.form-area textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+}
+.form-area label{font-weight:bold;color:#16446d}
+.form-area h2{text-align:center;color:#087cba}
+#addBtn{width:100%;background:#07934c;font-weight:bold}
+.listings{
+ padding:12px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.ad{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 2px 9px #0002;
+}
+.ad img{
+ width:100%;
+ height:135px;
+ object-fit:cover;
+}
+.ad .info{padding:10px}
+.ad h3{font-size:17px;color:#07528d}
+.ad p{font-size:14px;overflow-wrap:anywhere}
+.ad strong{color:#078443}
+footer{
+ background:#082b62;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:25px;
+}
+@media(min-width:650px){
+ .categories,.listings{grid-template-columns:repeat(4,1fr)}
+ header h1{font-size:60px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>AMA CHATRAPUR</h1>
+ <h2>ଆମ ସହର, ଆମ ବଜାର</h2>
+ <div class="free">100% ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା</div>
+ <p>
+ ଘର ଭଡ଼ା ଦିଅନ୍ତୁ ଓ ନିଅନ୍ତୁ।<br>
+ ପ୍ଲଟ୍ କିଣନ୍ତୁ ଓ ବିକ୍ରି କରନ୍ତୁ।<br>
+ ପୁରୁଣା କାର୍ ଓ ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ।<br>
+ ସିଧା ମାଲିକଙ୍କ ସହିତ କଥା ହୁଅନ୍ତୁ।
+ </p>
+</header>
+
+<div class="notice">
+ 📢 ଆପଣଙ୍କ ବିଜ୍ଞାପନ ଏଠାରେ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣାରେ ଦିଅନ୍ତୁ।
+ କୌଣସି ଦଲାଲ ନାହିଁ।
+</div>
+
+<h2 class="section">ଆପଣ କେଉଁ ବିଜ୍ଞାପନ ଦେବାକୁ ଚାହୁଁଛନ୍ତି?</h2>
+
+<div class="categories">
+
+<div class="card" onclick="openForm('ଘର ଭଡ଼ା')">
+ <div class="photo">🏠</div>
+ <h3>ଘର ଭଡ଼ା</h3>
+ <p>ଘର ଦିଅନ୍ତୁ / ନିଅନ୍ତୁ</p>
+</div>
+
+<div class="card" onclick="openForm('ପ୍ଲଟ୍')">
+ <div class="photo">🏡</div>
+ <h3>ଜମି ଓ ପ୍ଲଟ୍</h3>
+ <p>କିଣନ୍ତୁ / ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+<div class="card" onclick="openForm('ପୁରୁଣା କାର୍')">
+ <div class="photo">🚗</div>
+ <h3>ପୁରୁଣା କାର୍</h3>
+ <p>କାର୍ ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+<div class="card" onclick="openForm('ପୁରୁଣା ବାଇକ୍')">
+ <div class="photo">🏍️</div>
+ <h3>ପୁରୁଣା ବାଇକ୍</h3>
+ <p>ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ</p>
+</div>
+
+</div>
+
+<div class="form-area" id="formArea">
+ <h2>ବିଜ୍ଞାପନ ଫର୍ମ</h2>
+
+ <form id="adForm">
+ <label>ବିଜ୍ଞାପନ ପ୍ରକାର</label>
+ <input id="category" readonly>
+
+ <label>ଆପଣ କ'ଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</label>
+ <select id="action" required>
+ <option value="">ଚୟନ କରନ୍ତୁ</option>
+ <option>ବିକ୍ରି / ଭଡ଼ା ଦେବା</option>
+ <option>କିଣିବା / ଭଡ଼ା ନେବା</option>
+ </select>
+
+ <label>ଆପଣଙ୍କ ନାମ</label>
+ <input type="text" id="name" placeholder="ନାମ ଲେଖନ୍ତୁ" required>
+
+ <label>ମୋବାଇଲ୍ ନମ୍ବର</label>
+ <input type="tel" id="phone" placeholder="ମୋବାଇଲ୍ ନମ୍ବର" pattern="[0-9]{10}" required>
+
+ <label>ଦାମ / ମାସିକ ଭଡ଼ା</label>
+ <input type="text" id="price" placeholder="ଉଦାହରଣ: 5000">
+
+ <label>ସ୍ଥାନ / ଠିକଣା</label>
+ <input type="text" id="place" placeholder="ଛତ୍ରପୁର, ଗଞ୍ଜାମ" required>
+
+ <label>ବିଜ୍ଞାପନ ବିଷୟରେ ବିବରଣୀ</label>
+ <textarea id="description" rows="4" placeholder="ଅଧିକ ବିବରଣୀ ଲେଖନ୍ତୁ"></textarea>
+
+ <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ</label>
+ <input type="file" id="photo" accept="image/*" required>
+
+ <button type="submit" id="addBtn">
+ + ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ
+ </button>
+ </form>
+</div>
+
+<h2 class="section">🌟 ନୂଆ ବିଜ୍ଞାପନ</h2>
+<div class="listings" id="listings">
+</div>
+
+<footer>
+ <h2>AMA CHATRAPUR</h2>
+ <p>ଆମ ସହର, ଆମ ବଜାର</p>
+ <p>ସମସ୍ତ ବିଜ୍ଞାପନ 100% ମାଗଣା</p>
+ <p>ସିଧା ମାଲିକଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।</p>
+</footer>
+
+<script>
+const formArea=document.getElementById("formArea");
+const adForm=document.getElementById("adForm");
+const listings=document.getElementById("listings");
+
+function openForm(type){
+ formArea.style.display="block";
+ document.getElementById("category").value=type;
+ formArea.scrollIntoView({behavior:"smooth"});
+}
+
+function showAd(ad){
+ const div=document.createElement("div");
+ div.className="ad";
+
+ const img=document.createElement("img");
+ img.src=ad.image;
+ img.alt="ବିଜ୍ଞାପନ ଫଟୋ";
+
+ const info=document.createElement("div");
+ info.className="info";
+
+ const title=document.createElement("h3");
+ title.textContent=ad.category;
+
+ const action=document.createElement("p");
+ action.textContent=ad.action;
+
+ const price=document.createElement("p");
+ price.textContent="ଦାମ: "+(ad.price||"ଯୋଗାଯୋଗ କରନ୍ତୁ");
+
+ const place=document.createElement("p");
+ place.textContent="ସ୍ଥାନ: "+ad.place;
+
+ const name=document.createElement("p");
+ name.textContent="ନାମ: "+ad.name;
+
+ const phone=document.createElement("p");
+ phone.textContent="ମୋବାଇଲ୍: "+ad.phone;
+
+ const desc=document.createElement("p");
+ desc.textContent=ad.description;
+
+ info.append(title,action,price,place,name,phone,desc);
+ div.append(img,info);
+ listings.prepend(div);
+}
+
+adForm.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const file=document.getElementById("photo").files[0];
+ if(!file)return;
+
+ if(file.size>2*1024*1024){
+ alert("ଦୟାକରି 2MB ଠାରୁ ଛୋଟ ଫଟୋ ବାଛନ୍ତୁ");
+ return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+ const ad={
+ category:document.getElementById("category").value,
+ action:document.getElementById("action").value,
+ name:document.getElementById("name").value,
+ phone:document.getElementById("phone").value,
+ price:document.getElementById("price").value,
+ place:document.getElementById("place").value,
+ description:document.getElementById("description").value,
+ image:reader.result
+ };
+
+ try{
+ const saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ saved.push(ad);
+ localStorage.setItem("amaAds",JSON.stringify(saved));
+ showAd(ad);
+ alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା!");
+ adForm.reset();
+ formArea.style.display="none";
+ }catch(err){
+ alert("ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ ହୋଇଛି। ଛୋଟ ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ।");
+ }
+ };
+
+ reader.readAsDataURL(file);
 });
-document.getElementById('postForm').addEventListener('submit',function(){
-  var b=this.querySelector('button[type=submit]');
-  b.disabled=true;b.innerText='⏳ Pathauchhi...';
-});
+
+try{
+ const oldAds=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ oldAds.forEach(showAd);
+}catch(e){}
 </script>
+  
+<script>
+function openForm(name){
+  var area = document.querySelector('.form-area');
+  if(area){ area.style.display = 'block'; }
+  var f = document.getElementById('adForm');
+  if(f){ f.scrollIntoView({behavior:'smooth'}); }
+  if(name && f){
+    var field = f.querySelector('select, input, textarea');
+    if(field){
+      if(field.tagName === 'SELECT'){
+        var found = false;
+        for(var i=0;i<field.options.length;i++){
+          if(field.options[i].value === name || field.options[i].text.toLowerCase().indexOf(name.toLowerCase()) !== -1){
+            field.selectedIndex = i; found = true; break;
+          }
+        }
+        if(!found){
+          var o = document.createElement('option');
+          o.value = name; o.text = name;
+          field.appendChild(o); field.value = name;
+        }
+      } else {
+        field.value = name;
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>
+। ଛୋଟ ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ।");
+ }
+ };
+
+ reader.readAsDataURL(file);
+});
+
+try{
+ const oldAds=JSON.parse(localStorage.getItem("amaAds")||"[]");
+ oldAds.forEach(showAd);
+}catch(e){}
+</scrip>
+
 </body>
 </html>
