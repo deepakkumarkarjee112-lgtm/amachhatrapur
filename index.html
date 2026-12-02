@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="or">
 <head>
@@ -234,7 +235,7 @@ footer{
  <textarea id="description" rows="4" placeholder="ଅଧିକ ବିବରଣୀ ଲେଖନ୍ତୁ"></textarea>
 
  <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ</label>
- <input type="file" id="photo" accept="image/*" required>
+ <input type="file" id="photo" accept="image/*" multiple required>
 
  <button type="submit" id="addBtn">
  + ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ
@@ -269,7 +270,8 @@ function showAd(ad){
  div.className="ad";
 
  const img=document.createElement("img");
- img.src=ad.image;
+ img.src=(ad.images&&ad.images.length?
+ ad.images[0]:ad.image)
  img.alt="ବିଜ୍ଞାପନ ଫଟୋ";
 
  const info=document.createElement("div");
@@ -309,46 +311,49 @@ window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
  listings.prepend(div);
 }
 
+function compressImage(file, callback){
+ const reader=new FileReader();
+ reader.onload=function(e){
+  const img=new Image();
+  img.onload=function(){
+   let w=img.width, h=img.height;
+   const maxW=800;
+   if(w>maxW){h=Math.round(h*maxW/w); w=maxW;}
+   const canvas=document.createElement("canvas");
+   canvas.width=w; canvas.height=h;
+   canvas.getContext("2d").drawImage(img,0,0,w,h);
+   callback(canvas.toDataURL("image/jpeg",0.7));
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+function compressAll(files, callback){
+ let out=[], done=0;
+ if(files.length==0) return callback(out);
+ files.forEach(function(f, i){
+  compressImage(f, function(url){
+   out[i]=url; done++;
+   if(done==files.length) callback(out);
+  });
+ });
+}
 adForm.addEventListener("submit",function(e){
  e.preventDefault();
-
- const file=document.getElementById("photo").files[0];
- if(!file)return;
-
- if(file.size>2*1024*1024){
- alert("ଦୟାକରି 2MB ଠାରୁ ଛୋଟ ଫଟୋ ବାଛନ୍ତୁ");
- return;
- }
-
- const reader=new FileReader();
-
- reader.onload=function(){
- const ad={
- category:document.getElementById("category").value,
- action:document.getElementById("action").value,
- name:document.getElementById("name").value,
- phone:document.getElementById("phone").value,
- price:document.getElementById("price").value,
- place:document.getElementById("place").value,
- description:document.getElementById("description").value,
- image:reader.result,createdAt: Date.now()
- };
-
- try{
- let saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
- saved = saved.filter(a => !a.createdAt || (Date.now() - a.createdAt) < 15*24*60*60*1000);
- saved.push(ad);
- localStorage.setItem("amaAds",JSON.stringify(saved));
- showAd(ad);
- alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା!");
- adForm.reset();
- formArea.style.display="none";
- }catch(err){
- alert("ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ ହୋଇଛି। ଛୋଟ ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ।");
- }
- };
-
- reader.readAsDataURL(file);
+ const files=Array.from(document.getElementById("photo").files).slice(0,4);
+ if(files.length==0) return;
+ compressAll(files, function(compressedImages){
+  const ad={category:document.getElementById("category").value,action:document.getElementById("action").value,name:document.getElementById("name").value,phone:document.getElementById("phone").value,price:document.getElementById("price").value,place:document.getElementById("place").value,description:document.getElementById("description").value,image:compressedImages[0],images:compressedImages,createdAt:Date.now()};
+  try{
+   let saved=JSON.parse(localStorage.getItem("amaAds")||"[]");
+   saved=saved.filter(a=>!a.createdAt||(Date.now()-a.createdAt)<15*24*60*60*1000);
+   saved.push(ad);
+   localStorage.setItem("amaAds",JSON.stringify(saved));
+   showAd(ad);
+   alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା!");
+   adForm.reset();formArea.style.display="none";
+  }catch(err){alert("ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ ହୋଇଛି।");}
+ });
 });
 
 try{
