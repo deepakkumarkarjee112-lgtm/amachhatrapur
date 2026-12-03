@@ -328,7 +328,13 @@ window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
  desc.textContent=ad.description;
 
  info.append(title,action,price,place,name,msgBtn,desc);
- div.append(img,info);
+ div.append(img,info);if(ad.id){
+  const delBtn = document.createElement("button");
+  delBtn.textContent = "Delete 🗑️";
+  delBtn.style.cssText = "background:#e11d48;color:white;border:none;padding:10px;width:100%;border-radius:8px;margin-top:10px;font-weight:bold;";
+  delBtn.onclick = function(){ deleteAd(ad.id); };
+  div.appendChild(delBtn);
+}
  listings.prepend(div);
 }
 
@@ -384,15 +390,14 @@ try{
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB0aVGzdyMceRcc9EtFxJDnQfwLiOJ6GoM",
   authDomain: "gadiwala-e1853.firebaseapp.com",
   projectId: "gadiwala-e1853",
-  storageBucket: "gadiwala-e1853.firebasestorage.app",
-  messagingSenderId: "62320765608",
+  window.firebaseTools = { db, storage, collection, addDoc, getDocs, deleteDoc, doc, ref, uploadBytes, getDownloadURL }
   appId: "1:62320765608:web:abef0e220ca05f297b309d",
   measurementId: "G-KEST3HBV9F"
 };
