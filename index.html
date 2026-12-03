@@ -365,7 +365,7 @@ function compressAll(files, callback){
   });
  });
 }
-adForm.addEventListener("submit",function(e){
+ adForm.addEventListener("submit", async function(e){
  e.preventDefault();
  const files=Array.from(document.getElementById("photo").files).slice(0,4);
  if(files.length==0) return;
