@@ -264,6 +264,7 @@ function openForm(type){
  document.getElementById("category").value=type;
  formArea.scrollIntoView({behavior:"smooth"});
 }
+ window.openForm = openForm;
 
 function showAd(ad){
  const div=document.createElement("div");
