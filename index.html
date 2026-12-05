@@ -312,32 +312,37 @@ window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
 }
 
 function compressImage(file, callback){
- const reader=new FileReader();
- reader.onload=function(e){
-  const img=new Image();
-  img.onload=function(){
-   let w=img.width, h=img.height;
-   const maxW=800;
-   if(w>maxW){h=Math.round(h*maxW/w); w=maxW;}
-   const canvas=document.createElement("canvas");
-   canvas.width=w; canvas.height=h;
-   canvas.getContext("2d").drawImage(img,0,0,w,h);
-   callback(canvas.toDataURL("image/jpeg",0.7));
-  };
-  img.src=e.target.result;
- };
- reader.readAsDataURL(file);
+const reader = new FileReader();
+reader.onload = function(e){
+const img = new Image();
+img.onload = function(){
+try{
+let w = img.width, h = img.height;
+const max = 800;
+if(w > max){ h = Math.round(h*max/w); w = max; }
+const canvas = document.createElement("canvas");
+canvas.width = w; canvas.height = h;
+canvas.getContext("2d").drawImage(img,0,0,w,h);
+callback(canvas.toDataURL("image/jpeg",0.6));
+}catch(err){ callback(e.target.result); }
+};
+img.onerror = function(){ callback(e.target.result); };
+img.src = e.target.result;
+};
+reader.onerror = function(){ callback(""); };
+reader.readAsDataURL(file);
 }
 function compressAll(files, callback){
- let out=[], done=0;
- if(files.length==0) return callback(out);
- files.forEach(function(f, i){
-  compressImage(f, function(url){
-   out[i]=url; done++;
-   if(done==files.length) callback(out);
-  });
- });
+if(!files || files.length===0){ callback([]); return; }
+let done=0; const results=new Array(files.length);
+files.forEach(function(file,i){
+compressImage(file, function(url){
+results[i]=url; done++;
+if(done===files.length) callback(results);
+});
+});
 }
+ 
 adForm.addEventListener("submit", async function(e){
   e.preventDefault();
   const files = Array.from(document.getElementById("photo").files).slice(0,4);
