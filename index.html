@@ -65,19 +65,16 @@ footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:
  <label>ଦାମ / ମାସିକ ଭଡ଼ା</label><input type="text" id="price" placeholder="ଉଦାହରଣ: 5000">
  <label>ସ୍ଥାନ / ଠିକଣା</label><input type="text" id="place" placeholder="ଛତ୍ରପୁର, ଗଞ୍ଜାମ" required>
  <label>ବିଜ୍ଞାପନ ବିଷୟରେ ବିବରଣୀ</label><textarea id="description" rows="4" placeholder="ଅଧିକ ବିବରଣୀ ଲେଖନ୍ତୁ"></textarea>
- <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ</label><input type="file" id="photo" accept="image/*" multiple required>
+ <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ (1 ଟା ହିଁ ଦିଅନ୍ତୁ, ନହେଲେ ଭାରୀ ହେବ)</label><input type="file" id="photo" accept="image/*" required>
  <button type="submit" id="addBtn">+ ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ</button>
  </form>
 </div>
 <h2 class="section">🌟 ନୂଆ ବିଜ୍ଞାପନ</h2>
 <div class="listings" id="listings"></div>
 <footer><h2>AMA CHATRAPUR</h2><p>ଆମ ସହର, ଆମ ବଜାର</p><p>ସମସ୍ତ ବିଜ୍ଞାପନ 100% ମାଗଣା</p><p>ସିଧା ମାଲିକଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।</p></footer>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyB0aVGzdyMceRcc9EtFxJDnQfwLiOJ6GoM",
   authDomain: "gadiwala-e1853.firebaseapp.com",
@@ -87,98 +84,65 @@ const firebaseConfig = {
   appId: "1:62320765608:web:abef0e220ca05f297b309d",
   measurementId: "G-KEST3HBV9F"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const storage = getStorage(app);
-
 const formArea=document.getElementById("formArea");
 const adForm=document.getElementById("adForm");
 const listings=document.getElementById("listings");
-
-window.openForm=function(type){
- formArea.style.display="block";
- document.getElementById("category").value=type;
- formArea.scrollIntoView({behavior:"smooth"});
-}
-
+window.openForm=function(type){ formArea.style.display="block"; document.getElementById("category").value=type; formArea.scrollIntoView({behavior:"smooth"}); }
 function showAd(ad){
  const div=document.createElement("div"); div.className="ad";
- const img=document.createElement("img");
- img.src=(ad.images&&ad.images.length?ad.images[0]:ad.image||"");
- img.alt="ବିଜ୍ଞାପନ ଫଟୋ";
+ const img=document.createElement("img"); img.src=ad.image||""; img.alt="photo";
  const info=document.createElement("div"); info.className="info";
  const title=document.createElement("h3"); title.textContent=ad.category;
  const action=document.createElement("p"); action.textContent=ad.action||"";
  const price=document.createElement("p"); price.textContent="ଦାମ: "+(ad.price||"ଯୋଗାଯୋଗ କରନ୍ତୁ");
  const place=document.createElement("p"); place.textContent="ସ୍ଥାନ: "+ad.place;
  const name=document.createElement("p"); name.textContent="ନାମ: "+ad.name;
- const msgBtn=document.createElement("button");
- msgBtn.textContent="💬 Message Bhejo"; msgBtn.className="msg-btn";
- msgBtn.onclick=function(){
-  var n=prompt("Tumhara Naam?"); if(!n) return;
-  var m=prompt("Kya bolna hai?"); if(m===null) return;
-  var txt="Namaskar! Mu "+n+". Mu site ru msg karuchi. "+m;
-  window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
- };
+ const msgBtn=document.createElement("button"); msgBtn.textContent="💬 Message Bhejo"; msgBtn.className="msg-btn";
+ msgBtn.onclick=function(){ var n=prompt("Tumhara Naam?"); if(!n) return; var m=prompt("Kya bolna hai?"); if(m===null) return; var txt="Namaskar! Mu "+n+". Mu site ru msg karuchi. "+m; window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt); };
  const desc=document.createElement("p"); desc.textContent=ad.description||"";
- info.append(title,action,price,place,name,msgBtn,desc);
- div.append(img,info);
- listings.prepend(div);
+ info.append(title,action,price,place,name,msgBtn,desc); div.append(img,info); listings.prepend(div);
 }
-
+function compressImage(file){
+ return new Promise((resolve)=>{
+  const reader=new FileReader();
+  reader.onload=function(e){
+   const img=new Image();
+   img.onload=function(){
+    let w=img.width, h=img.height; const maxW=600;
+    if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
+    const canvas=document.createElement("canvas"); canvas.width=w; canvas.height=h;
+    canvas.getContext("2d").drawImage(img,0,0,w,h);
+    resolve(canvas.toDataURL("image/jpeg",0.5));
+   };
+   img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
 async function loadAds(){
-  listings.innerHTML="";
-  try{
-    const q=query(collection(db,"ads"), orderBy("createdAt","desc"));
-    const snap=await getDocs(q);
-    snap.forEach(doc=>{
-      const ad=doc.data();
-      // 15 din purana ad mat dikhao
-      if(ad.createdAt && (Date.now()-ad.createdAt) > 15*24*60*60*1000) return;
-      showAd(ad);
-    });
-  }catch(e){ console.log("Load error", e); }
+ listings.innerHTML="";
+ try{
+  const q=query(collection(db,"ads"), orderBy("createdAt","desc"));
+  const snap=await getDocs(q);
+  snap.forEach(doc=>{ const ad=doc.data(); if(ad.createdAt && (Date.now()-ad.createdAt)>15*24*60*60*1000) return; showAd(ad); });
+ }catch(e){ console.log(e); }
 }
 loadAds();
-
 adForm.addEventListener("submit", async function(e){
  e.preventDefault();
- const btn=document.getElementById("addBtn");
- btn.textContent="Upload ho raha hai... rukiye..."; btn.disabled=true;
+ const btn=document.getElementById("addBtn"); btn.textContent="Upload ho raha hai..."; btn.disabled=true;
  try{
-  const files=Array.from(document.getElementById("photo").files).slice(0,4);
-  if(files.length===0) throw new Error("Photo chahiye");
-  // 1. Photo ko Storage me upload karo
-  let imageUrls=[];
-  for(let f of files){
-    const fileName = "ads/" + Date.now() + "_" + Math.random().toString(36).slice(2) + "_" + f.name;
-    const storageRef = ref(storage, fileName);
-    await uploadBytes(storageRef, f);
-    const url = await getDownloadURL(storageRef);
-    imageUrls.push(url);
-  }
-  // 2. Ad ka data Firestore me save karo
-  const ad={
-    category:document.getElementById("category").value,
-    action:document.getElementById("action").value,
-    name:document.getElementById("name").value,
-    phone:document.getElementById("phone").value,
-    price:document.getElementById("price").value,
-    place:document.getElementById("place").value,
-    description:document.getElementById("description").value,
-    image:imageUrls[0],
-    images:imageUrls,
-    createdAt:Date.now()
-  };
+  const file=document.getElementById("photo").files[0];
+  if(!file) throw new Error("Photo chahiye");
+  const smallImage = await compressImage(file);
+  const ad={ category:document.getElementById("category").value, action:document.getElementById("action").value, name:document.getElementById("name").value, phone:document.getElementById("phone").value, price:document.getElementById("price").value, place:document.getElementById("place").value, description:document.getElementById("description").value, image:smallImage, images:[smallImage], createdAt:Date.now() };
   await addDoc(collection(db,"ads"), ad);
   showAd(ad);
   alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା! Sabko dikhega.");
   adForm.reset(); formArea.style.display="none";
- }catch(err){
-  console.log(err);
-  alert("Galti ho gayi: " + err.message + " - Storage Rules check karo");
- }
+ }catch(err){ console.log(err); alert("Galti: "+err.message); }
  btn.textContent="+ ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ"; btn.disabled=false;
 });
 </script>
