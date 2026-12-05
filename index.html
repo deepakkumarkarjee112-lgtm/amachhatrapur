@@ -344,23 +344,27 @@ if(done===files.length) callback(results);
 }
  
 adForm.addEventListener("submit", async function(e){
-  e.preventDefault();
-  const files = Array.from(document.getElementById("photo").files).slice(0,4);
-  if(files.length==0){ alert("Photo chuno!"); return; }
- 
+e.preventDefault();
+const files = Array.from(document.getElementById("images").files).slice(0,4);
+if(files.length===0){ alert("Photo chuno!"); return; }
 try{
+alert("1 - Button kaam karuchhi");
 const tools = window.firebaseTools;
-if(!tools){ alert("Firebase connect nahi hua, dobara try karo"); return; }
+if(!tools){ alert("Firebase connect nahi hua"); return; }
 const { collection, addDoc } = tools;
 compressAll(files, async function(compressedImages){
+try{
+alert("2 - Photo ready, ebe save heuchi, size: " + compressedImages.join("").length);
 const ad = {category:document.getElementById("category").value, action:document.getElementById("action").value, title:document.getElementById("title").value, price:document.getElementById("price").value, desc:document.getElementById("desc").value, phone:document.getElementById("phone").value, images:compressedImages, time:Date.now()};
 await addDoc(collection(window.db, "ads"), ad);
 showAd(ad);
-alert("Ad upload heigala, ebe sabu mobile re dekha jiba!");
+alert("Ad upload heigala!");
 adForm.reset(); formArea.style.display="none";
+}catch(err){ alert("Save fail: " + err.message); }
 });
 }catch(err){ alert("Upload fail heigala: "+err.message); }
 });
+ 
  
  
 
