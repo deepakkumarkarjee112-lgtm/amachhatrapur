@@ -260,11 +260,14 @@ const adForm=document.getElementById("adForm");
 const listings=document.getElementById("listings");
 
 function openForm(type){
- formArea.style.display="block";
- document.getElementById("category").value=type;
- formArea.scrollIntoView({behavior:"smooth"});
+var f = document.getElementById("formArea");
+if(f){ f.style.display="block"; f.style.visibility="visible"; }
+var c = document.getElementById("category");
+if(c){ c.value=type; }
+if(f){ f.scrollIntoView({behavior:"smooth"}); }
 }
- window.openForm = openForm;
+window.openForm = openForm;
+ 
 
 function showAd(ad){
  const div=document.createElement("div");
