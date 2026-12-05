@@ -341,7 +341,8 @@ function compressAll(files, callback){
 adForm.addEventListener("submit", async function(e){
   e.preventDefault();
   const files = Array.from(document.getElementById("photo").files).slice(0,4);
-  if(files.length==0) return;
+  if(files.length==0){ alert("Photo chuno!"); return; }
+ 
   compressAll(files, async function(compressedImages){
     try{
       const tools = window.firebaseTools;
