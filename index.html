@@ -29,12 +29,16 @@ button{background:#087cba;color:white;border:0;padding:13px 20px;border-radius:8
 #addBtn{width:100%;background:#07934c;font-weight:bold}
 .listings{padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .ad{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #0002}
-.ad img{width:100%;height:100px;object-fit:cover}
+.ad img.mainImg{width:100%;height:160px;object-fit:cover}
+.thumbs{display:flex;gap:5px;padding:5px;overflow-x:auto}
+.thumbs img{width:60px;height:45px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid #ddd}
 .ad .info{padding:10px}
 .ad h3{font-size:17px;color:#07528d}
 .ad p{font-size:14px;overflow-wrap:anywhere}
 .ad strong{color:#078443}
 .msg-btn{width:100%;background:#07528f;color:white;border:none;padding:10px;font-size:16px;border-radius:8px;margin-top:8px}
+.del-btn{width:100%;background:#ff3b30;color:white;border:none;padding:10px;font-size:15px;border-radius:8px;margin-top:6px}
+.days-left{font-size:12px;color:#888}
 footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:25px}
 @media(min-width:650px){.categories,.listings{grid-template-columns:repeat(4,1fr)}header h1{font-size:60px}}
 </style>
@@ -61,11 +65,12 @@ footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:
  <label>ଆପଣ କ'ଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</label>
  <select id="action" required><option value="">ଚୟନ କରନ୍ତୁ</option><option>ବିକ୍ରି / ଭଡ଼ା ଦେବା</option><option>କିଣିବା / ଭଡ଼ା ନେବା</option></select>
  <label>ଆପଣଙ୍କ ନାମ</label><input type="text" id="name" placeholder="ନାମ ଲେଖନ୍ତୁ" required>
- <label>ମୋବାଇଲ୍ ନମ୍ବର</label><input type="tel" id="phone" placeholder="ମୋବାଇଲ୍ ନମ୍ବର" pattern="[0-9]{10}" required>
+ <label>ମୋବାଇଲ୍ ନମ୍ବର (କେହି ଦେଖିବେ ନାହିଁ)</label><input type="tel" id="phone" placeholder="ମୋବାଇଲ୍ ନମ୍ବର" pattern="[0-9]{10}" required>
  <label>ଦାମ / ମାସିକ ଭଡ଼ା</label><input type="text" id="price" placeholder="ଉଦାହରଣ: 5000">
  <label>ସ୍ଥାନ / ଠିକଣା</label><input type="text" id="place" placeholder="ଛତ୍ରପୁର, ଗଞ୍ଜାମ" required>
  <label>ବିଜ୍ଞାପନ ବିଷୟରେ ବିବରଣୀ</label><textarea id="description" rows="4" placeholder="ଅଧିକ ବିବରଣୀ ଲେଖନ୍ତୁ"></textarea>
- <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ (1 ଟା ହିଁ ଦିଅନ୍ତୁ, ନହେଲେ ଭାରୀ ହେବ)</label><input type="file" id="photo" accept="image/*" required>
+ <label>ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ (ସର୍ବାଧିକ 4 ଟା)</label><input type="file" id="photo" accept="image/*" multiple required>
+ <p style="font-size:12px;color:#666">ଘର ହେଲେ 4 ଟା ଫଟୋ ଦିଅନ୍ତୁ, କଷ୍ଟମର ଭଲ ସେ ଦେଖି ପାରିବେ।</p>
  <button type="submit" id="addBtn">+ ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ</button>
  </form>
 </div>
@@ -74,7 +79,7 @@ footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:
 <footer><h2>AMA CHATRAPUR</h2><p>ଆମ ସହର, ଆମ ବଜାର</p><p>ସମସ୍ତ ବିଜ୍ଞାପନ 100% ମାଗଣା</p><p>ସିଧା ମାଲିକଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।</p></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyB0aVGzdyMceRcc9EtFxJDnQfwLiOJ6GoM",
   authDomain: "gadiwala-e1853.firebaseapp.com",
@@ -90,19 +95,55 @@ const formArea=document.getElementById("formArea");
 const adForm=document.getElementById("adForm");
 const listings=document.getElementById("listings");
 window.openForm=function(type){ formArea.style.display="block"; document.getElementById("category").value=type; formArea.scrollIntoView({behavior:"smooth"}); }
-function showAd(ad){
+
+function getMyAds(){ try{ return JSON.parse(localStorage.getItem("myAds")||"[]"); }catch(e){ return []; } }
+
+function showAd(ad, docId){
  const div=document.createElement("div"); div.className="ad";
- const img=document.createElement("img"); img.src=ad.image||""; img.alt="photo";
+ const images = ad.images && ad.images.length ? ad.images : (ad.image ? [ad.image] : []);
+ const mainImg=document.createElement("img"); mainImg.className="mainImg"; mainImg.src=images[0]||""; mainImg.alt="photo";
+ div.append(mainImg);
+ if(images.length > 1){
+   const thumbs=document.createElement("div"); thumbs.className="thumbs";
+   images.forEach(src=>{
+     const t=document.createElement("img"); t.src=src;
+     t.onclick=function(){ mainImg.src=src; };
+     thumbs.append(t);
+   });
+   div.append(thumbs);
+ }
  const info=document.createElement("div"); info.className="info";
  const title=document.createElement("h3"); title.textContent=ad.category;
  const action=document.createElement("p"); action.textContent=ad.action||"";
  const price=document.createElement("p"); price.textContent="ଦାମ: "+(ad.price||"ଯୋଗାଯୋଗ କରନ୍ତୁ");
  const place=document.createElement("p"); place.textContent="ସ୍ଥାନ: "+ad.place;
  const name=document.createElement("p"); name.textContent="ନାମ: "+ad.name;
+ const daysLeft = ad.createdAt ? Math.max(0, 20 - Math.floor((Date.now()-ad.createdAt)/(24*60*60*1000))) : 20;
+ const days=document.createElement("p"); days.className="days-left"; days.textContent="⏳ "+daysLeft+" ଦିନ ବାକି ଅଛି";
  const msgBtn=document.createElement("button"); msgBtn.textContent="💬 Message Bhejo"; msgBtn.className="msg-btn";
- msgBtn.onclick=function(){ var n=prompt("Tumhara Naam?"); if(!n) return; var m=prompt("Kya bolna hai?"); if(m===null) return; var txt="Namaskar! Mu "+n+". Mu site ru msg karuchi. "+m; window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt); };
- const desc=document.createElement("p"); desc.textContent=ad.description||"";
- info.append(title,action,price,place,name,msgBtn,desc); div.append(img,info); listings.prepend(div);
+ msgBtn.onclick=function(){
+   var n=prompt("Tumhara Naam?");
+   if(!n) return;
+   var m=prompt("Kya bolna hai? Ex: Gadi available achi ki?");
+   if(m===null) return;
+   var txt="Namaskar! Mu "+n+". Mu Amachhatrapur site ru msg karuchi. "+ad.category+" - "+m;
+   window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
+ };
+ info.append(title,action,price,place,name,days,msgBtn);
+ const desc=document.createElement("p"); desc.textContent=ad.description||""; info.append(desc);
+ // DELETE BUTTON - kebal ad deithiba loka ku dekhajiba
+ if(docId && getMyAds().includes(docId)){
+   const del=document.createElement("button"); del.textContent="🗑️ Delete Ad"; del.className="del-btn";
+   del.onclick=async function(){
+     if(confirm("Ad delete kariba ki? Kaam sarigala ki?")){
+       await deleteDoc(doc(db,"ads",docId));
+       alert("Ad delete hei gala");
+       location.reload();
+     }
+   };
+   info.append(del);
+ }
+ div.append(info); listings.prepend(div);
 }
 function compressImage(file){
  return new Promise((resolve)=>{
@@ -126,7 +167,15 @@ async function loadAds(){
  try{
   const q=query(collection(db,"ads"), orderBy("createdAt","desc"));
   const snap=await getDocs(q);
-  snap.forEach(doc=>{ const ad=doc.data(); if(ad.createdAt && (Date.now()-ad.createdAt)>15*24*60*60*1000) return; showAd(ad); });
+  snap.forEach(async d=>{
+    const ad=d.data();
+    // 20 DIN RULE - 20 din pare auto delete
+    if(ad.createdAt && (Date.now()-ad.createdAt) > 20*24*60*60*1000){
+      try{ await deleteDoc(doc(db,"ads",d.id)); }catch(e){}
+      return;
+    }
+    showAd(ad, d.id);
+  });
  }catch(e){ console.log(e); }
 }
 loadAds();
@@ -134,12 +183,15 @@ adForm.addEventListener("submit", async function(e){
  e.preventDefault();
  const btn=document.getElementById("addBtn"); btn.textContent="Upload ho raha hai..."; btn.disabled=true;
  try{
-  const file=document.getElementById("photo").files[0];
-  if(!file) throw new Error("Photo chahiye");
-  const smallImage = await compressImage(file);
-  const ad={ category:document.getElementById("category").value, action:document.getElementById("action").value, name:document.getElementById("name").value, phone:document.getElementById("phone").value, price:document.getElementById("price").value, place:document.getElementById("place").value, description:document.getElementById("description").value, image:smallImage, images:[smallImage], createdAt:Date.now() };
-  await addDoc(collection(db,"ads"), ad);
-  showAd(ad);
+  const files=document.getElementById("photo").files;
+  if(!files.length) throw new Error("Photo chahiye");
+  if(files.length > 4) throw new Error("Khali 4 ta photo deba");
+  let images=[];
+  for(let f of files){ images.push(await compressImage(f)); }
+  const ad={ category:document.getElementById("category").value, action:document.getElementById("action").value, name:document.getElementById("name").value, phone:document.getElementById("phone").value, price:document.getElementById("price").value, place:document.getElementById("place").value, description:document.getElementById("description").value, image:images[0], images:images, createdAt:Date.now() };
+  const ref = await addDoc(collection(db,"ads"), ad);
+  let myAds = getMyAds(); myAds.push(ref.id); localStorage.setItem("myAds", JSON.stringify(myAds));
+  showAd(ad, ref.id);
   alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା! Sabko dikhega.");
   adForm.reset(); formArea.style.display="none";
  }catch(err){ console.log(err); alert("Galti: "+err.message); }
