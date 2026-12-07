@@ -21,7 +21,8 @@ h2.section{text-align:center;color:#073b77;margin-top:25px}
 .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:12px}
 .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0002;text-align:center;cursor:pointer;border:2px solid transparent}
 .card:hover{border-color:#087cba}
-.card .photo{height:135px;display:flex;justify-content:center;align-items:center;font-size:75px;background:#e4efff}
+.card .photo{height:135px;overflow:hidden;background:#e4efff}
+.card .photo img{width:100%;height:135px;object-fit:cover;display:block}
 .card h3{color:#064c8a;margin:12px 5px 5px}
 .card p{font-size:13px;color:#666;margin:5px 5px 13px}
 button{background:#087cba;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer}
@@ -55,10 +56,10 @@ footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:
 <div class="notice">📢 ଆପଣଙ୍କ ବିଜ୍ଞାପନ ଏଠାରେ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣାରେ ଦିଅନ୍ତୁ। କୌଣସି ଦଲାଲ ନାହିଁ।</div>
 <h2 class="section">ଆପଣ କେଉଁ ବିଜ୍ଞାପନ ଦେବାକୁ ଚାହୁଁଛନ୍ତି?</h2>
 <div class="categories">
-<div class="card" onclick="openForm('ଘର ଭଡ଼ା')"><div class="photo">🏠</div><h3>ଘର ଭଡ଼ା</h3><p>ଘର ଦିଅନ୍ତୁ / ନିଅନ୍ତୁ</p></div>
-<div class="card" onclick="openForm('ପ୍ଲଟ୍')"><div class="photo">🏡</div><h3>ଜମି ଓ ପ୍ଲଟ୍</h3><p>କିଣନ୍ତୁ / ବିକ୍ରି କରନ୍ତୁ</p></div>
-<div class="card" onclick="openForm('ପୁରୁଣା କାର୍')"><div class="photo">🚗</div><h3>ପୁରୁଣା କାର୍</h3><p>କାର୍ ବିକ୍ରି କରନ୍ତୁ</p></div>
-<div class="card" onclick="openForm('ପୁରୁଣା ବାଇକ୍')"><div class="photo">🏍️</div><h3>ପୁରୁଣା ବାଇକ୍</h3><p>ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ</p></div>
+<div class="card" onclick="openForm('ଘର ଭଡ଼ା')"><div class="photo"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Ghar Bhada"></div><h3>ଘର ଭଡ଼ା</h3><p>ଘର ଦିଅନ୍ତୁ / ନିଅନ୍ତୁ</p></div>
+<div class="card" onclick="openForm('ପ୍ଲଟ୍')"><div class="photo"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="Jami o Plot"></div><h3>ଜମି ଓ ପ୍ଲଟ୍</h3><p>କିଣନ୍ତୁ / ବିକ୍ରି କରନ୍ତୁ</p></div>
+<div class="card" onclick="openForm('ପୁରୁଣା କାର୍')"><div class="photo"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80" alt="Puruna Car"></div><h3>ପୁରୁଣା କାର୍</h3><p>କାର୍ ବିକ୍ରି କରନ୍ତୁ</p></div>
+<div class="card" onclick="openForm('ପୁରୁଣା ବାଇକ୍')"><div class="photo"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80" alt="Puruna Bike"></div><h3>ପୁରୁଣା ବାଇକ୍</h3><p>ବାଇକ୍ ବିକ୍ରି କରନ୍ତୁ</p></div>
 </div>
 <div class="form-area" id="formArea">
  <h2>ବିଜ୍ଞାପନ ଫର୍ମ</h2>
