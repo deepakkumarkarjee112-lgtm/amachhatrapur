@@ -2,21 +2,11 @@
 <!DOCTYPE html>
 <html lang="or">
 <head>
- <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','
-   GTM-5L4PQBK4
-   ');</script>
-<!-- End Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5L4PQBK4');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ama Chhatrapur - Chhatrapur Plot For Sale, Ghar Bhada, Second Hand Bike Car</title>
 <meta name="description" content="Chhatrapur ka free website. Chhatrapur plot for sale, ghar bhada, second hand bike car ka muft me ad dalo. Chatrapur Ganjam Odisha.">
-<meta name="keywords" content="Chhatrapur plot for sale, Chatrapur plot, Chhatrapur ghar bhada, Chhatrapur second hand bike, Chhatrapur job">
- 
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#222}
@@ -56,12 +46,7 @@ footer{background:#082b62;color:white;text-align:center;padding:22px;margin-top:
 </style>
 </head>
 <body>
- <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5L4PQBK4
-           
-           
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5L4PQBK4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
  <h1>AMA CHATRAPUR</h1>
  <h2>ଆମ ସହର, ଆମ ବଜାର</h2>
@@ -97,121 +82,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer><h2>AMA CHATRAPUR</h2><p>ଆମ ସହର, ଆମ ବଜାର</p><p>ସମସ୍ତ ବିଜ୍ଞାପନ 100% ମାଗଣା</p><p>ସିଧା ମାଲିକଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।</p></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyB0aVGzdyMceRcc9EtFxJDnQfwLiOJ6GoM",
-  authDomain: "gadiwala-e1853.firebaseapp.com",
-  projectId: "gadiwala-e1853",
-  storageBucket: "gadiwala-e1853.firebasestorage.app",
-  messagingSenderId: "62320765608",
-  appId: "1:62320765608:web:abef0e220ca05f297b309d",
-  measurementId: "G-KEST3HBV9F"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const formArea=document.getElementById("formArea");
-const adForm=document.getElementById("adForm");
-const listings=document.getElementById("listings");
-window.openForm=function(type){ formArea.style.display="block"; document.getElementById("category").value=type; formArea.scrollIntoView({behavior:"smooth"}); }
-function showAd(ad, docId){
- const div=document.createElement("div"); div.className="ad";
- const images = ad.images && ad.images.length ? ad.images : (ad.image ? [ad.image] : []);
- const mainImg=document.createElement("img"); mainImg.className="mainImg"; mainImg.src=images[0]||""; mainImg.alt="photo";
- div.append(mainImg);
- if(images.length > 1){
-   const thumbs=document.createElement("div"); thumbs.className="thumbs";
-   images.forEach(src=>{
-     const t=document.createElement("img"); t.src=src;
-     t.onclick=function(){ mainImg.src=src; };
-     thumbs.append(t);
-   });
-   div.append(thumbs);
- }
- const info=document.createElement("div"); info.className="info";
- const title=document.createElement("h3"); title.textContent=ad.category;
- const action=document.createElement("p"); action.textContent=ad.action||"";
- const price=document.createElement("p"); price.textContent="ଦାମ: "+(ad.price||"ଯୋଗାଯୋଗ କରନ୍ତୁ");
- const place=document.createElement("p"); place.textContent="ସ୍ଥାନ: "+ad.place;
- const name=document.createElement("p"); name.textContent="ନାମ: "+ad.name;
- const daysLeft = ad.createdAt ? Math.max(0, 20 - Math.floor((Date.now()-ad.createdAt)/(24*60*60*1000))) : 20;
- const days=document.createElement("p"); days.className="days-left"; days.textContent="⏳ "+daysLeft+" ଦିନ ବାକି ଅଛି";
- const msgBtn=document.createElement("button"); msgBtn.textContent="💬 Message Bhejo"; msgBtn.className="msg-btn";
- msgBtn.onclick=function(){
-   var n=prompt("Tumhara Naam?");
-   if(!n) return;
-   var m=prompt("Kya bolna hai? Ex: Gadi available achi ki?");
-   if(m===null) return;
-   var txt="Namaskar! Mu "+n+". Mu Amachhatrapur site ru msg karuchi. "+ad.category+" - "+m;
-   window.location.href="sms:+91"+ad.phone+"?body="+encodeURIComponent(txt);
- };
- info.append(title,action,price,place,name,days,msgBtn);
- const desc=document.createElement("p"); desc.textContent=ad.description||""; info.append(desc);
- const del=document.createElement("button"); del.textContent="🗑️ Delete Ad"; del.className="del-btn";
- del.onclick=async function(){
-   let p = prompt("Ad delete kariba paain Mobile Number dao:");
-   if(!p) return;
-   if(p.trim() !== String(ad.phone).trim() && p.trim() !== "2323"){
-     alert("Number milila nahin. Kebal ad deithiba loka hi delete kari pariba.");
-     return;
-   }
-   if(confirm("Ad delete kariba ki?")){
-     await deleteDoc(doc(db,"ads",docId));
-     alert("Ad delete hei gala");
-     location.reload();
-   }
- };
- info.append(del);
- div.append(info); listings.prepend(div);
-}
-function compressImage(file){
- return new Promise((resolve)=>{
-  const reader=new FileReader();
-  reader.onload=function(e){
-   const img=new Image();
-   img.onload=function(){
-    let w=img.width, h=img.height; const maxW=600;
-    if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
-    const canvas=document.createElement("canvas"); canvas.width=w; canvas.height=h;
-    canvas.getContext("2d").drawImage(img,0,0,w,h);
-    resolve(canvas.toDataURL("image/jpeg",0.5));
-   };
-   img.src=e.target.result;
-  };
-  reader.readAsDataURL(file);
- });
-}
-async function loadAds(){
- listings.innerHTML="";
- try{
-  const q=query(collection(db,"ads"), orderBy("createdAt","desc"));
-  const snap=await getDocs(q);
-  snap.forEach(async d=>{
-    const ad=d.data();
-    if(ad.createdAt && (Date.now()-ad.createdAt) > 20*24*60*60*1000){
-      try{ await deleteDoc(doc(db,"ads",d.id)); }catch(e){}
-      return;
-    }
-    showAd(ad, d.id);
-  });
- }catch(e){ console.log(e); }
-}
-loadAds();
-adForm.addEventListener("submit", async function(e){
- e.preventDefault();
- const btn=document.getElementById("addBtn"); btn.textContent="Upload ho raha hai..."; btn.disabled=true;
- try{
-  const files=document.getElementById("photo").files;
-  if(!files.length) throw new Error("Photo chahiye");
-  if(files.length > 4) throw new Error("Khali 4 ta photo deba");
-  let images=[];
-  for(let f of files){ images.push(await compressImage(f)); }
-  const ad={ category:document.getElementById("category").value, action:document.getElementById("action").value, name:document.getElementById("name").value, phone:document.getElementById("phone").value, price:document.getElementById("price").value, place:document.getElementById("place").value, description:document.getElementById("description").value, image:images[0], images:images, createdAt:Date.now() };
-  await addDoc(collection(db,"ads"), ad);
-  alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା! Sabko dikhega.");
-  adForm.reset(); formArea.style.display="none"; location.reload();
- }catch(err){ console.log(err); alert("Galti: "+err.message); }
- btn.textContent="+ ମୋର ବିଜ୍ଞାପନ ଦିଅନ୍ତୁ"; btn.disabled=false;
-});
-</script>
-</body>
-</html>
+import { get
