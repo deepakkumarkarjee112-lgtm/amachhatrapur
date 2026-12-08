@@ -207,6 +207,8 @@ adForm.addEventListener("submit", async function(e){
   for(let f of files){ images.push(await compressImage(f)); }
   const ad={ category:document.getElementById("category").value, action:document.getElementById("action").value, name:document.getElementById("name").value, phone:document.getElementById("phone").value, price:document.getElementById("price").value, place:document.getElementById("place").value, description:document.getElementById("description").value, image:images[0], images:images, createdAt:Date.now() };
   await addDoc(collection(db,"ads"), ad);
+  var adminMsg = "Naya Ad: " + document.getElementById("category").value + " - " + document.getElementById("place").value + " - " + document.getElementById("name").value + " - " + document.getElementById("phone").value;
+window.open("https://wa.me/917008447483?text=" + encodeURIComponent(adminMsg), "_blank");
   alert("ଆପଣଙ୍କ ବିଜ୍ଞାପନ ସଫଳତାର ସହିତ ଯୋଡ଼ା ହେଲା! Sabko dikhega.");
   adForm.reset(); formArea.style.display="none"; location.reload();
  }catch(err){ console.log(err); alert("Galti: "+err.message); }
