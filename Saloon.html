@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMA CHATRAPUR - Salon</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2}.header{background:#0B4D8C;color:#fff;padding:18px 15px}
+.header h1{font-size:24px}.header p{color:#FFD700;margin-top:4px}
+.card{background:#fff;margin:12px;border-radius:16px;padding:15px}
+.badge{display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:8px}
+.wait{background:#FFF3CD}.time{background:#E3F2FD;color:#0B4D8C}
+.green{background:#1DB954;color:#fff}.orange{background:#FFA500;color:#fff}.red{background:#E53935;color:#fff}
+.map{border:2px solid #0B4D8C;color:#0B4D8C;background:#fff;padding:6px 12px;border-radius:20px;font-weight:bold;text-decoration:none;font-size:12px}
+.stars{color:#FF8C00;font-weight:bold;margin:6px 0}
+.num-btn{padding:12px 16px;margin:4px;border-radius:12px;border:2px solid #0B4D8C;background:#fff;font-weight:bold}
+.num-btn.active{background:#0B4D8C;color:#fff}
+.big-btn{width:100%;padding:13px;border:none;border-radius:20px;color:#fff;font-weight:bold;margin-top:10px}
+.dukan-btn{display:block;text-align:center;margin:15px;background:#333;color:#fff;padding:12px;border-radius:12px;text-decoration:none}</style>
+</head><body>
+<div id="customerPage"><div class="header"><h1>AMA CHATRAPUR</h1><p>SALON - Waiting + Time Dekho</p><small>Call karne ki jarurat nahi</small></div>
+<div id="list"></div>
+<a class="dukan-btn" href="#" onclick="showDukan()">Dukan Wale Yaha Click Karein</a></div>
+<div id="dukanPage" style="display:none"><div class="header"><h1>DUKAN WALA PAGE</h1><p id="dukanName"></p></div>
+<div class="card"><h3>Waiting kitna hai?</h3><br><div id="nums"></div>
+<button class="big-btn" style="background:#1DB954" onclick="setWaiting(0)">KHAALI HAI</button>
+<button class="big-btn" style="background:#E53935" onclick="setWaiting(5)">BAHUT BHID HAI</button>
+<button class="big-btn" style="background:#333" onclick="setWaiting(-1)">DUKAN BAND KAR DO</button><br><br>
+<a href="#" onclick="showCustomer()">Wapas Customer Page</a></div></div>
+<script>
+let shops=JSON.parse(localStorage.getItem('shops'))||[
+{name:"Maa Tarini Hair Salon",addr:"Station Road, Chatrapur",wait:0,rating:4.8,count:128,map:"https://maps.google.com/?q=Station+Road+Chatrapur"},
+{name:"Style Point Salon",addr:"Main Market, Chatrapur",wait:2,rating:4.2,count:86,map:"https://maps.google.com/?q=Main+Market+Chatrapur"},
+{name:"New Look Hair Cut",addr:"Bus Stand Road, Chatrapur",wait:5,rating:3.5,count:45,map:"https://maps.google.com/?q=Bus+Stand+Road+Chatrapur"}];
+let myShop=0;
+function save(){localStorage.setItem('shops',JSON.stringify(shops));}
+function render(){let h="";shops.forEach((s,i)=>{let t=s.wait===-1?"Band Hai":(s.wait*6)+" min";let st=s.wait===-1?"DUKAN BAND":s.wait===0?"KHAALI HAI":s.wait<=2?"THODA BHID":"BAHUT BHID";let c=s.wait===-1?"red":s.wait===0?"green":s.wait<=2?"orange":"red";h+=`<div class="card"><h3>${s.name}</h3><p>${s.addr}</p><div class="stars">★ ${s.rating} (${s.count} log) </div><span class="badge wait">Waiting: ${s.wait===-1?"-":s.wait+" log"}</span> <span class="badge time">Time: ${t}</span> <span class="badge ${c}">${st}</span><br><br><a class="map" href="${s.map}" target="_blank">Map Dekho</a> <span style="font-size:12px">Rating: </span><button onclick="rate(${i},5)">⭐</button><button onclick="rate(${i},4)">⭐</button><button onclick="rate(${i},3)">⭐</button></div>`;});document.getElementById('list').innerHTML=h;let n="";[0,1,2,3,4,5].forEach(x=>{n+=`<button class="num-btn ${shops[myShop].wait===x?'active':''}" onclick="setWaiting(${x})">${x===5?'5+':x}</button>`;});document.getElementById('nums').innerHTML=n;document.getElementById('dukanName').innerText=shops[myShop].name;}
+function rate(i,s){let sh=shops[i];sh.rating=((sh.rating*sh.count+s)/(sh.count+1)).toFixed(1);sh.count++;save();render();alert("Dhanyavad! "+s+" Star diya");}
+function setWaiting(n){shops[myShop].wait=n;save();render();}
+function showDukan(){document.getElementById('customerPage').style.display='none';document.getElementById('dukanPage').style.display='block';}
+function showCustomer(){document.getElementById('dukanPage').style.display='none';document.getElementById('customerPage').style.display='block';}
+render();</script></body></html>
