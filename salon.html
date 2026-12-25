@@ -27,9 +27,9 @@ body{background:#f2f2f2}.header{background:#0B4D8C;color:#fff;padding:18px 15px}
 <a href="#" onclick="showCustomer()">Wapas Customer Page</a></div></div>
 <script>
 let shops=JSON.parse(localStorage.getItem('shops'))||[
-{name:"Maa Tarini Hair Salon",addr:"Station Road, Chatrapur",wait:0,rating:4.8,count:128,map:"https://maps.google.com/?q=Station+Road+Chatrapur"},
-{name:"Style Point Salon",addr:"Main Market, Chatrapur",wait:2,rating:4.2,count:86,map:"https://maps.google.com/?q=Main+Market+Chatrapur"},
-{name:"New Look Hair Cut",addr:"Bus Stand Road, Chatrapur",wait:5,rating:3.5,count:45,map:"https://maps.google.com/?q=Bus+Stand+Road+Chatrapur"}];
+map:"https://www.google.com/maps/dir/?api=1&destination=Maa+Tarini+Hair+Salon+Station+Road+Chatrapur"{name:"Maa Tarini Hair Salon",addr:"Station Road, Chatrapur",wait:0,rating:4.8,count:128,map:"https://maps.google.com/?q=Station+Road+Chatrapur"},
+destination=Style+Point+Salon+Main+Market+Chatrapur{name:"Style Point Salon",addr:"Main Market, Chatrapur",wait:2,rating:4.2,count:86,map:"https://maps.google.com/?q=Main+Market+Chatrapur"},
+destination=New+Look+Hair+Cut+Bus+Stand+Road+Chatrapur{name:"New Look Hair Cut",addr:"Bus Stand Road, Chatrapur",wait:5,rating:3.5,count:45,map:"https://maps.google.com/?q=Bus+Stand+Road+Chatrapur"}];
 let myShop=0;
 function save(){localStorage.setItem('shops',JSON.stringify(shops));}
 function render(){let h="";shops.forEach((s,i)=>{let t=s.wait===-1?"Band Hai":(s.wait*6)+" min";let st=s.wait===-1?"DUKAN BAND":s.wait===0?"KHAALI HAI":s.wait<=2?"THODA BHID":"BAHUT BHID";let c=s.wait===-1?"red":s.wait===0?"green":s.wait<=2?"orange":"red";h+=`<div class="card"><h3>${s.name}</h3><p>${s.addr}</p><div class="stars">★ ${s.rating} (${s.count} log) </div><span class="badge wait">Waiting: ${s.wait===-1?"-":s.wait+" log"}</span> <span class="badge time">Time: ${t}</span> <span class="badge ${c}">${st}</span><br><br><a class="map" href="${s.map}" target="_blank">Map Dekho</a> <span style="font-size:12px">Rating: </span><button onclick="rate(${i},5)">⭐</button><button onclick="rate(${i},4)">⭐</button><button onclick="rate(${i},3)">⭐</button></div>`;});document.getElementById('list').innerHTML=h;let n="";[0,1,2,3,4,5].forEach(x=>{n+=`<button class="num-btn ${shops[myShop].wait===x?'active':''}" onclick="setWaiting(${x})">${x===5?'5+':x}</button>`;});document.getElementById('nums').innerHTML=n;document.getElementById('dukanName').innerText=shops[myShop].name;}
