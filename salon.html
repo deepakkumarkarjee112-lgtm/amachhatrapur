@@ -26,7 +26,8 @@ body{background:#f2f2f2}.header{background:#0B4D8C;color:#fff;padding:18px 15px}
 <button class="big-btn" style="background:#333" onclick="setWaiting(-1)">DUKAN BAND KAR DO</button><br><br>
 <a href="#" onclick="showCustomer()">Wapas Customer Page</a></div></div>
 <script>
-let shops=JSON.parse(localStorage.getItem('shops'))||[
+
+  
 let shops=JSON.parse(localStorage.getItem('shops'))||[{name:"Maa Tarini Hair Salon",addr:"Station Road, Chatrapur",wait:0,rating:4.8,count:128,open:true,map:"https://maps.google.com/?q=Maa+Tarini+Hair+Salon+Station+Road+Chatrapur"},{name:"Style Point Salon",addr:"Main Market, Chatrapur",wait:2,rating:4.7,count:95,open:true,map:"https://maps.google.com/?q=Style+Point+Salon+Main+Market+Chatrapur"},{name:"New Look Hair Cut",addr:"Bus Stand Road, Chatrapur",wait:5,rating:4.5,count:67,open:true,map:"https://maps.google.com/?q=New+Look+Hair+Cut+Bus+Stand+Road+Chatrapur"}];
   
 
