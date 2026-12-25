@@ -1,41 +1,43 @@
+
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMA CHATRAPUR - Salon</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f2f2f2}.header{background:#0B4D8C;color:#fff;padding:18px 15px}
-.header h1{font-size:24px}.header p{color:#FFD700;margin-top:4px}
-.card{background:#fff;margin:12px;border-radius:16px;padding:15px}
-.badge{display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:8px}
-.wait{background:#FFF3CD}.time{background:#E3F2FD;color:#0B4D8C}
-.green{background:#1DB954;color:#fff}.orange{background:#FFA500;color:#fff}.red{background:#E53935;color:#fff}
-.map{border:2px solid #0B4D8C;color:#0B4D8C;background:#fff;padding:6px 12px;border-radius:20px;font-weight:bold;text-decoration:none;font-size:12px}
-.stars{color:#FF8C00;font-weight:bold;margin:6px 0}
-.num-btn{padding:12px 16px;margin:4px;border-radius:12px;border:2px solid #0B4D8C;background:#fff;font-weight:bold}
-.num-btn.active{background:#0B4D8C;color:#fff}
-.big-btn{width:100%;padding:13px;border:none;border-radius:20px;color:#fff;font-weight:bold;margin-top:10px}
-.dukan-btn{display:block;text-align:center;margin:15px;background:#333;color:#fff;padding:12px;border-radius:12px;text-decoration:none}</style>
-</head><body>
-<div id="customerPage"><div class="header"><h1>AMA CHATRAPUR</h1><p>SALON - Waiting + Time Dekho</p><small>Call karne ki jarurat nahi</small></div>
+<title>Salon - Ama Chhatrapur</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding:15px}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.back{font-size:22px;text-decoration:none;color:#000}
+h1{font-size:22px}
+.search{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:15px;font-size:15px}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.card h2{font-size:18px;margin-bottom:5px}
+.addr{color:#666;font-size:14px;margin-bottom:5px}
+.phone{color:#333;font-size:14px;margin-bottom:8px}
+.rating{color:#ff9800;font-weight:bold;font-size:14px;margin-bottom:10px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
+.call{background:#e8f5e9;color:#2e7d32}
+.map{background:#1976d2;color:#fff}
+</style>
+</head>
+<body>
+<div class="header"><a class="back" href="index.html">←</a><h1>Salon in Chhatrapur</h1></div>
+<input class="search" id="search" placeholder="Salon khojo..." oninput="render()">
 <div id="list"></div>
-<a class="dukan-btn" href="#" onclick="showDukan()">Dukan Wale Yaha Click Karein</a></div>
-<div id="dukanPage" style="display:none"><div class="header"><h1>DUKAN WALA PAGE</h1><p id="dukanName"></p></div>
-<div class="card"><h3>Waiting kitna hai?</h3><br><div id="nums"></div>
-<button class="big-btn" style="background:#1DB954" onclick="setWaiting(0)">KHAALI HAI</button>
-<button class="big-btn" style="background:#E53935" onclick="setWaiting(5)">BAHUT BHID HAI</button>
-<button class="big-btn" style="background:#333" onclick="setWaiting(-1)">DUKAN BAND KAR DO</button><br><br>
-<a href="#" onclick="showCustomer()">Wapas Customer Page</a></div></div>
 <script>
-
-  
-let shops=JSON.parse(localStorage.getItem('shops'))||[{name:"Maa Tarini Hair Salon",addr:"Station Road, Chatrapur",wait:0,rating:4.8,count:128,open:true,map:"https://maps.google.com/?q=Maa+Tarini+Hair+Salon+Station+Road+Chatrapur"},{name:"Style Point Salon",addr:"Main Market, Chatrapur",wait:2,rating:4.7,count:95,open:true,map:"https://maps.google.com/?q=Style+Point+Salon+Main+Market+Chatrapur"},{name:"New Look Hair Cut",addr:"Bus Stand Road, Chatrapur",wait:5,rating:4.5,count:67,open:true,map:"https://maps.google.com/?q=New+Look+Hair+Cut+Bus+Stand+Road+Chatrapur"}];
-  
-
-  
-function save(){localStorage.setItem('shops',JSON.stringify(shops));}
-function render(){let h="";shops.forEach((s,i)=>{let t=s.wait===-1?"Band Hai":(s.wait*6)+" min";let st=s.wait===-1?"DUKAN BAND":s.wait===0?"KHAALI HAI":s.wait<=2?"THODA BHID":"BAHUT BHID";let c=s.wait===-1?"red":s.wait===0?"green":s.wait<=2?"orange":"red";h+=`<div class="card"><h3>${s.name}</h3><p>${s.addr}</p><div class="stars">★ ${s.rating} (${s.count} log) </div><span class="badge wait">Waiting: ${s.wait===-1?"-":s.wait+" log"}</span> <span class="badge time">Time: ${t}</span> <span class="badge ${c}">${st}</span><br><br><a class="map" href="${s.map}" target="_blank">Map Dekho</a> <span style="font-size:12px">Rating: </span><button onclick="rate(${i},5)">⭐</button><button onclick="rate(${i},4)">⭐</button><button onclick="rate(${i},3)">⭐</button></div>`;});document.getElementById('list').innerHTML=h;let n="";[0,1,2,3,4,5].forEach(x=>{n+=`<button class="num-btn ${shops[myShop].wait===x?'active':''}" onclick="setWaiting(${x})">${x===5?'5+':x}</button>`;});document.getElementById('nums').innerHTML=n;document.getElementById('dukanName').innerText=shops[myShop].name;}
-function rate(i,s){let sh=shops[i];sh.rating=((sh.rating*sh.count+s)/(sh.count+1)).toFixed(1);sh.count++;save();render();alert("Dhanyavad! "+s+" Star diya");}
-function setWaiting(n){shops[myShop].wait=n;save();render();}
-function showDukan(){document.getElementById('customerPage').style.display='none';document.getElementById('dukanPage').style.display='block';}
-function showCustomer(){document.getElementById('dukanPage').style.display='none';document.getElementById('customerPage').style.display='block';}
-render();</script></body></html>
+let shops=[{name:"Kalia Saloons",category:"Salon",addr:"Shop No.22, Chikalakhadi, Madhavpur Road, Chhatrapur",phone:"+917504214590",rating:4.5,reviews:50,map:"https://www.google.com/maps/search/?api=1&query=Kalia+Saloons+Chhatrapur"},{name:"Boys Hairstyles",category:"Salon",addr:"Nilokantha Road, Chatrapur",phone:"+918342910321",rating:4.4,reviews:40,map:"https://www.google.com/maps/search/?api=1&query=Boys+Hairstyles+Chatrapur"},{name:"Relax Saloon",category:"Salon",addr:"Chhatrapur",phone:"+917978165853",rating:4.3,reviews:35,map:"https://www.google.com/maps/search/?api=1&query=Relax+Saloon+Chhatrapur"},{name:"Krishna Saloon",category:"Salon",addr:"Chhatrapur",phone:"+919861729751",rating:4.4,reviews:45,map:"https://www.google.com/maps/search/?api=1&query=Krishna+Saloon+Chhatrapur"},{name:"Ssr Hair Style",category:"Salon",addr:"Chhatrapur",phone:"+916371103410",rating:4.2,reviews:30,map:"https://www.google.com/maps/search/?api=1&query=Ssr+Hair+Style+Chhatrapur"},{name:"Bunty Salon",category:"Salon",addr:"Fish Market Rd, Chhatrapur",phone:"",rating:4.3,reviews:28,map:"https://www.google.com/maps/search/?api=1&query=Bunty+Salon+Chhatrapur"},{name:"Radhe Radhe Selon",category:"Salon",addr:"Chhatrapur",phone:"",rating:4.2,reviews:25,map:"https://www.google.com/maps/search/?api=1&query=Radhe+Radhe+Selon+Chhatrapur"}];
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let html="";
+shops.filter(s=>s.name.toLowerCase().includes(q)).forEach(s=>{
+html+=`<div class="card"><h2>${s.name}</h2><div class="addr">📍 ${s.addr}</div><div class="phone">📞 ${s.phone||'No Number'}</div><div class="rating">⭐ ${s.rating} (${s.reviews} reviews)</div><div class="btns"><a class="btn call" href="tel:${s.phone}">Call</a><a class="btn map" href="${s.map}" target="_blank">Map / Direction</a></div></div>`;
+});
+document.getElementById('list').innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>
