@@ -49,7 +49,8 @@ if(!s.name.toLowerCase().includes(q)) return;
 let mins=s.waitingCount*15;
 let status=s.waitingCount==0?"🟢 Abhi Khali Hai - Seedha Aa Jao":"🔴 Wait Hai";
 let cls=s.waitingCount==0?"wait green":"wait red";
-html+=`<div class="card"><h2>✂️ ${s.name}</h2><div class="addr">📍 ${s.addr} | ⭐ ${s.rating} (${s.reviews})</div><div class="${cls}">👥 ${s.waitingCount} Customer Wait me hai<br>🕒 Lagbhag ${mins} min lagega<br><small>${status}</small></div><button class="ownerbtn" onclick="ownerLogin()">🔒 Dukan Wala Hu - Waiting Set Karo</button><div class="owner" id="owner-${i}"><button onclick="change(${i},-1)">-</button><span>Customer: ${s.waitingCount}</span><button onclick="change(${i},1)">+</button></div><a class="mapbtn" href="${s.map}" target="_blank">📍 Map / Direction</a><a class="ratebtn" href="${s.map}" target="_blank">⭐ Google pe Rating Do</a></div>`;
+html+=`<div class="card"><h2>✂️ ${s.name}</h2><div class="addr">📍 ${s.addr} | ⭐ ${s.rating} (${s.reviews})</div><div class="${cls}">👥 ${s.waitingCount} Customer Wait me hai<br>🕒 Lagbhag ${mins} min lagega<br><small>${status}</small></div><button class="ownerbtn" onclick="ownerLogin()">🔒 Dukan Wala Hu - Waiting Set Karo</button><div class="owner" id="owner-${i}"><button onclick="change(${i},-1)">-</button><span>Customer: ${s.waitingCount}</span><button onclick="change(${i},1)">+</button></div><a class="mapbtn" href="${s.map}" target="_blank">📍 Map / Direction</a>
+</div>`;
 });
 document.getElementById('list').innerHTML=html;
 if(ownerMode){ document.querySelectorAll('.owner').forEach(e=>e.style.display='flex'); }
