@@ -14,13 +14,15 @@ h1{font-size:22px}
 .search{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:15px;font-size:15px}
 .card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .card h2{font-size:18px;margin-bottom:5px}
-.addr{color:#666;font-size:14px;margin-bottom:5px}
-.phone{color:#333;font-size:14px;margin-bottom:8px}
-.rating{color:#ff9800;font-weight:bold;font-size:14px;margin-bottom:10px}
-.btns{display:flex;gap:10px}
-.btn{flex:1;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
-.call{background:#e8f5e9;color:#2e7d32}
-.map{background:#1976d2;color:#fff}
+.addr{color:#666;font-size:14px;margin-bottom:10px}
+.wait{background:#fff3cd;padding:12px;border-radius:10px;text-align:center;font-weight:bold;font-size:15px;line-height:1.6;margin-bottom:10px}
+.wait small{font-weight:normal;color:#666}
+.owner{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
+.owner button{padding:8px 14px;border-radius:8px;border:1px solid #ddd;background:#f0f0f0;font-size:16px;font-weight:bold}
+.owner span{font-size:13px;color:#888}
+.mapbtn{display:block;text-align:center;padding:11px;border-radius:10px;background:#1976d2;color:#fff;text-decoration:none;font-weight:bold;font-size:14px}
+.green{background:#e8f5e9!important}
+.red{background:#ffebee!important}
 </style>
 </head>
 <body>
@@ -28,15 +30,28 @@ h1{font-size:22px}
 <input class="search" id="search" placeholder="Salon khojo..." oninput="render()">
 <div id="list"></div>
 <script>
-let shops=[{name:"Kalia Saloons",category:"Salon",addr:"Shop No.22, Chikalakhadi, Madhavpur Road, Chhatrapur",phone:"+917504214590",rating:4.5,reviews:50,map:"https://www.google.com/maps/search/?api=1&query=Kalia+Saloons+Chhatrapur"},{name:"Boys Hairstyles",category:"Salon",addr:"Nilokantha Road, Chatrapur",phone:"+918342910321",rating:4.4,reviews:40,map:"https://www.google.com/maps/search/?api=1&query=Boys+Hairstyles+Chatrapur"},{name:"Relax Saloon",category:"Salon",addr:"Chhatrapur",phone:"+917978165853",rating:4.3,reviews:35,map:"https://www.google.com/maps/search/?api=1&query=Relax+Saloon+Chhatrapur"},{name:"Krishna Saloon",category:"Salon",addr:"Chhatrapur",phone:"+919861729751",rating:4.4,reviews:45,map:"https://www.google.com/maps/search/?api=1&query=Krishna+Saloon+Chhatrapur"},{name:"Ssr Hair Style",category:"Salon",addr:"Chhatrapur",phone:"+916371103410",rating:4.2,reviews:30,map:"https://www.google.com/maps/search/?api=1&query=Ssr+Hair+Style+Chhatrapur"},{name:"Bunty Salon",category:"Salon",addr:"Fish Market Rd, Chhatrapur",phone:"",rating:4.3,reviews:28,map:"https://www.google.com/maps/search/?api=1&query=Bunty+Salon+Chhatrapur"},{name:"Radhe Radhe Selon",category:"Salon",addr:"Chhatrapur",phone:"",rating:4.2,reviews:25,map:"https://www.google.com/maps/search/?api=1&query=Radhe+Radhe+Selon+Chhatrapur"}];
+let shops=[
+{name:"Kalia Saloons",addr:"Shop No.22, Chikalakhadi, Madhavpur Road, Chhatrapur",phone:"+917504214590",rating:4.5,reviews:50,waitingCount:2,map:"https://www.google.com/maps/search/?api=1&query=Kalia+Saloons+Chhatrapur"},
+{name:"Boys Hairstyles",addr:"Nilokantha Road, Chatrapur",phone:"+918342910321",rating:4.4,reviews:40,waitingCount:0,map:"https://www.google.com/maps/search/?api=1&query=Boys+Hairstyles+Chatrapur"},
+{name:"Relax Saloon",addr:"Chhatrapur",phone:"+917978165853",rating:4.3,reviews:35,waitingCount:1,map:"https://www.google.com/maps/search/?api=1&query=Relax+Saloon+Chhatrapur"},
+{name:"Krishna Saloon",addr:"Chhatrapur",phone:"+919861729751",rating:4.4,reviews:45,waitingCount:3,map:"https://www.google.com/maps/search/?api=1&query=Krishna+Saloon+Chhatrapur"},
+{name:"Ssr Hair Style",addr:"Chhatrapur",phone:"+916371103410",rating:4.2,reviews:30,waitingCount:0,map:"https://www.google.com/maps/search/?api=1&query=Ssr+Hair+Style+Chhatrapur"},
+{name:"Bunty Salon",addr:"Fish Market Rd, Chhatrapur",phone:"",rating:4.3,reviews:28,waitingCount:4,map:"https://www.google.com/maps/search/?api=1&query=Bunty+Salon+Chhatrapur"},
+{name:"Radhe Radhe Selon",addr:"Chhatrapur",phone:"",rating:4.2,reviews:25,waitingCount:1,map:"https://www.google.com/maps/search/?api=1&query=Radhe+Radhe+Selon+Chhatrapur"}
+];
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
 let html="";
-shops.filter(s=>s.name.toLowerCase().includes(q)).forEach(s=>{
-html+=`<div class="card"><h2>${s.name}</h2><div class="addr">📍 ${s.addr}</div><div class="phone">📞 ${s.phone||'No Number'}</div><div class="rating">⭐ ${s.rating} (${s.reviews} reviews)</div><div class="btns"><a class="btn call" href="tel:${s.phone}">Call</a><a class="btn map" href="${s.map}" target="_blank">Map / Direction</a></div></div>`;
+shops.forEach((s,i)=>{
+if(!s.name.toLowerCase().includes(q)) return;
+let mins=s.waitingCount*15;
+let status=s.waitingCount==0?"🟢 Abhi Khali Hai - Seedha Aa Jao":"🔴 Wait Hai";
+let cls=s.waitingCount==0?"wait green":"wait red";
+html+=`<div class="card"><h2>✂️ ${s.name}</h2><div class="addr">📍 ${s.addr} | ⭐ ${s.rating}</div><div class="${cls}">👥 ${s.waitingCount} Customer Wait me hai<br>🕒 Lagbhag ${mins} min lagega<br><small>${status}</small></div><div class="owner"><button onclick="change(${i},-1)">-</button><span>Dukan Wala: Customer Badlo</span><button onclick="change(${i},1)">+</button></div><a class="mapbtn" href="${s.map}" target="_blank">📍 Map / Direction</a></div>`;
 });
 document.getElementById('list').innerHTML=html;
 }
+function change(i,d){ shops[i].waitingCount=Math.max(0,shops[i].waitingCount+d); render(); }
 render();
 </script>
 </body>
